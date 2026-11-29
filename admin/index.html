@@ -84,6 +84,7 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
 .v .meta2{display:grid;gap:6px}.v h3{font-size:14px;line-height:1.5}
 .add{display:flex;gap:8px;flex-wrap:wrap}.add input{flex:1;min-width:200px}
 .toast{position:fixed;inset-inline:0;bottom:16px;margin:auto;width:max-content;max-width:92vw;background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;z-index:50;font-weight:700}
+.thread{display:grid;gap:6px;max-height:44vh;overflow:auto;background:var(--bg);border-radius:12px;padding:10px}.bub{max-width:85%;padding:6px 12px;border-radius:14px;font-size:14px;white-space:pre-wrap;word-break:break-word}.bub.v{background:#fff;border:1px solid var(--hair);justify-self:start}.bub.o{background:var(--navy);color:#fff;justify-self:end}.bub small{display:block;opacity:.65;font-size:11px}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(6,1fr)}.two{grid-template-columns:1.1fr 1fr}.cell{min-height:92px;padding:5px}.v{grid-template-columns:64px 1fr auto}.olist{grid-template-columns:1fr 1fr}.bar-tools{grid-template-columns:1fr auto;align-items:center}}
 </style>
 </head>
@@ -103,6 +104,7 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
  <button class="tab" role="tab" data-tab="home" aria-selected="true">نظرة عامة</button>
  <button class="tab" role="tab" data-tab="orders" aria-selected="false">الطلبات <span class="n" id="newBadge" hidden></span></button>
  <button class="tab" role="tab" data-tab="cal" aria-selected="false">التقويم</button>
+ <button class="tab" role="tab" data-tab="chats" aria-selected="false">الرسائل <span class="n" id="chatBadge" hidden></span></button>
  <button class="tab" role="tab" data-tab="visits" aria-selected="false">الزيارات</button>
  <button class="tab" role="tab" data-tab="videos" aria-selected="false">الفيديوهات</button>
 </div></nav>
@@ -141,6 +143,11 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
   <p class="msg" id="calMsg" role="status"></p></div>
 </section>
 
+<section id="t-chats" data-pane hidden>
+ <div class="panel"><h2>رسائل الشات من الموقع</h2><p class="tag">رسائل نصية بس. ماتطلبش ولا تبعت مبالغ أو فواتير أو بيانات دفع هنا. لو الموضوع فلوس كلمه على واتساب.</p>
+  <div class="olist" style="grid-template-columns:1fr" id="chatList"></div></div>
+</section>
+
 <section id="t-visits" data-pane hidden>
  <div class="panel"><h2>الزيارات آخر 14 يوم</h2>
   <div class="kpis" id="vstats" style="grid-template-columns:repeat(2,1fr)"></div>
@@ -171,6 +178,13 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
  <div class="f"><label for="dNotes">ملاحظات</label><textarea id="dNotes" rows="3" maxlength="1000"></textarea></div>
  <p class="msg" id="dMsg" role="status"></p>
  <div class="acts"><button class="btn" id="dSave" type="submit">حفظ</button><a class="btn teal" id="dWa" href="#" target="_blank" rel="noopener">واتساب</a><button class="btn out" id="dClose" type="button">إغلاق</button><button class="btn red sm" id="dDel" type="button" style="margin-inline-start:auto">حذف</button></div>
+</form></dialog>
+<dialog id="cdlg" aria-labelledby="cTitle"><form class="dlg" id="cform" method="dialog">
+ <div class="orow"><h2 id="cTitle"></h2><span class="tag" id="cSid"></span></div>
+ <div class="thread" id="cThread" aria-live="polite"></div>
+ <div class="f"><label for="cMsg">ردك</label><textarea id="cMsg" rows="3" maxlength="1000" placeholder="اكتب الرد هنا (نص بس)"></textarea></div>
+ <p class="msg" id="cMsgS" role="status"></p>
+ <div class="acts"><button class="btn" id="cSend" type="submit">إرسال الرد</button><button class="btn out" id="cClose" type="button">إغلاق</button><button class="btn red sm" id="cDel" type="button" style="margin-inline-start:auto">حذف المحادثة</button></div>
 </form></dialog>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -203,7 +217,7 @@ function login(){
  }).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم. جرّب تاني.'});
 }
 function logout(){sessionStorage.removeItem('sw_pass');pass='';$('#app').hidden=true;$('#loginView').hidden=false;$('#pass').value='';$('#loginMsg').textContent=''}
-function loadAll(){loadOrders();loadStats();loadVideos()}
+function loadAll(){loadOrders();loadStats();loadVideos();loadChats()}
 
 /* ---------- tabs ---------- */
 function tab(n){document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===n)});
@@ -337,6 +351,25 @@ $('#icsBtn').addEventListener('click',function(){
   L.push('BEGIN:VEVENT','UID:'+o.id+'@sahlyweb','DTSTAMP:'+S.today.replace(/-/g,'')+'T000000Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+t.replace(/[,;\n]/g,' '),'DESCRIPTION:'+('الموبايل '+o.phone).replace(/[,;\n]/g,' '),'END:VEVENT')});
  L.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='sahly-deliveries.ics';document.body.appendChild(a);a.click();a.remove()});
 
+
+/* ---------- chats ---------- */
+S.chats=[];S.sid=null;
+function loadChats(){
+ return call('admin_chats').then(function(d){if(!d.ok)return;S.chats=d.chats;
+  var b=$('#chatBadge');b.hidden=!d.unanswered;b.textContent=d.unanswered;
+  $('#chatList').innerHTML=d.chats.length?d.chats.map(function(c){return '<button type="button" class="ocard '+(c.unanswered?'s-new':'s-done')+'" data-sid="'+esc(c.sid)+'"><div class="orow"><h3>'+esc(c.name||'زائر')+' <span class="tag" dir="ltr">'+esc(c.sid.slice(0,6))+'</span></h3><span class="pill '+(c.unanswered?'s-new':'s-done')+'">'+(c.unanswered?'مستني ردك':'اترد عليه')+'</span></div><div class="meta"><span>'+esc(c.lastMsg.slice(0,90))+'</span></div><div class="meta"><span>'+esc(c.last.slice(0,16))+' · '+c.count+' رسالة</span></div></button>'}).join(''):'<div class="empty">لسه مفيش رسائل. أول رسالة من الشات في الموقع هتظهر هنا وهتوصلك على الإيميل.</div>'}).catch(function(){})}
+$('#chatList').addEventListener('click',function(e){var c=e.target.closest('.ocard');if(c)openChat(c.dataset.sid)});
+var cd=$('#cdlg');
+function renderThread(m){$('#cThread').innerHTML=m.map(function(x){return '<div class="bub '+(x.from==='owner'?'o':'v')+'">'+esc(x.msg)+'<small>'+esc(x.time.slice(5,16))+'</small></div>'}).join('');var t=$('#cThread');t.scrollTop=t.scrollHeight}
+function openChat(sid){S.sid=sid;var c=S.chats.filter(function(x){return x.sid===sid})[0]||{};$('#cTitle').textContent=c.name||'زائر';$('#cSid').textContent=sid.slice(0,6);$('#cMsg').value='';$('#cMsgS').textContent='';$('#cThread').innerHTML='';cd.showModal();
+ call('admin_chat_thread',{sid:sid}).then(function(d){if(d.ok)renderThread(d.messages)})}
+$('#cClose').addEventListener('click',function(){cd.close();loadChats()});
+cd.addEventListener('click',function(e){if(e.target===cd)cd.close()});
+$('#cDel').addEventListener('click',function(){if(!S.sid||!confirm('تحذف المحادثة دي نهائي؟'))return;call('admin_chat_delete',{sid:S.sid}).then(function(){cd.close();toast('اتحذفت المحادثة');loadChats()})});
+$('#cform').addEventListener('submit',function(e){e.preventDefault();var m=$('#cMsg').value.trim(),s=$('#cMsgS'),b=$('#cSend');if(!m)return;b.disabled=true;s.className='msg';s.textContent='بنبعت...';
+ call('admin_chat_reply',{sid:S.sid,msg:m}).then(function(d){b.disabled=false;if(d.ok){$('#cMsg').value='';s.textContent='';return call('admin_chat_thread',{sid:S.sid}).then(function(t){if(t.ok)renderThread(t.messages);loadChats()})}s.className='msg err';s.textContent='معرفناش نبعت الرد.'}).catch(function(){b.disabled=false;s.className='msg err';s.textContent='مفيش اتصال.'})});
+setInterval(function(){if(!$('#app').hidden&&!document.hidden)loadChats()},60000);
+
 /* ---------- visits ---------- */
 function loadStats(){
  call('admin_stats').then(function(d){ if(!d.ok){if(d.error==='auth'||d.error==='locked')logout();return}
@@ -364,7 +397,7 @@ $('#vadd').addEventListener('click',function(){var u=$('#vurl').value.trim(),m=$
 
 $('#loginBtn').addEventListener('click',login);$('#pass').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
 $('#logout').addEventListener('click',logout);$('#refresh').addEventListener('click',loadAll);
-var hh=(location.hash||'').slice(1);if(['home','orders','cal','visits','videos'].indexOf(hh)>=0)tab(hh);
+var hh=(location.hash||'').slice(1);if(['home','orders','cal','chats','visits','videos'].indexOf(hh)>=0)tab(hh);
 if(pass){login()}
 })();
 </script>
