@@ -95,7 +95,17 @@
         if (d && d.ok) { st.className = 'status ok'; st.textContent = 'وصلنا طلبك. هنتواصل معاك قريب على الرقم اللي كتبته.'; form.reset(); $('#count').textContent = '0 / 1500'; }
         else throw new Error('x');
       })
-      .catch(function () { st.className = 'status err'; st.textContent = 'حصلت مشكلة في الإرسال. جرّب تاني أو كلمنا على واتساب.'; })
+      .catch(function () {
+        var svc = { portfolio: 'بورتفوليو / موقع شخصي (500 جنيه)', store: 'متجر إلكتروني (750 جنيه)', system: 'سيستم مخصص (من 5000 جنيه)' }[body.service] || body.service;
+        var t = 'أهلاً سهلي ويب، عايز عرض سعر.%0a' +
+          'الاسم: ' + encodeURIComponent(n.value) + '%0a' +
+          'رقمي: ' + encodeURIComponent(p.value) + '%0a' +
+          'محتاج: ' + encodeURIComponent(svc) +
+          (brief.value ? '%0aالتفاصيل: ' + encodeURIComponent(brief.value.slice(0, 400)) : '') +
+          (body.deadline ? '%0aالميعاد المطلوب: ' + encodeURIComponent(body.deadline) : '');
+        st.className = 'status err';
+        st.innerHTML = 'حصلت مشكلة في الإرسال. جرّب تاني، أو <a class="link" href="https://wa.me/201500522825?text=' + t + '" target="_blank" rel="noopener noreferrer">ابعت نفس الطلب على واتساب من هنا</a>.';
+      })
       .then(function () { btn.disabled = false; });
   });
 
