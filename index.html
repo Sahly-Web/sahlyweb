@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" href="images/icon.png">
 <meta name="theme-color" content="#0D3B66">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService",
@@ -40,7 +40,8 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top" id="top"><div class="wrap topin">
  <a class="brand" href="#" aria-label="سهلي ويب Sahly Web"><img src="images/logo.png" alt="سهلي ويب Sahly Web" width="160" height="40"></a>
- <nav class="nav" aria-label="أقسام الصفحة"><a href="#what">الخدمات</a><a href="#demos">نماذج</a><a href="#videos">فيديوهات</a><a href="#packages">الأسعار</a><a href="#how">طريقة الشغل</a><a href="#faq">أسئلة</a><a href="#order" class="navcta">اطلب عرض سعر</a></nav>
+ <a class="hcta" href="#order">اطلب عرض سعر</a><button type="button" class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+ <nav class="nav" id="mainNav" aria-label="أقسام الصفحة"><a href="#what">الخدمات</a><a href="#demos">نماذج</a><a href="#videos">فيديوهات</a><a href="#packages">الأسعار</a><a href="#how">طريقة الشغل</a><a href="#faq">أسئلة</a><a href="#order" class="navcta">اطلب عرض سعر</a></nav>
 </div></header>
 <div class="band"><div class="orb o1"></div><div class="orb o2"></div><div class="wrap">
 <section class="hero">
@@ -118,7 +119,7 @@
  <p class="sub">املا البيانات دي ونتواصل معاك. أو كلمنا مباشرة على واتساب.</p>
  <form id="orderForm" class="form card" novalidate>
   <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="اسمك"></div>
-  <div class="field"><label for="f-phone">رقم الموبايل / واتساب</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" dir="ltr" placeholder="01XXXXXXXXX"></div>
+  <div class="field"><label for="f-phone">رقم الموبايل / واتساب</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" dir="ltr" placeholder="01XXXXXXXXX" aria-describedby="phoneHint"><small class="hint" id="phoneHint">اكتب رقمك على واتساب</small></div>
   <fieldset class="field"><legend>محتاج إيه؟</legend>
    <div class="choices">
     <label class="choice"><input type="radio" name="service" value="portfolio"><span>بورتفوليو<small>500 جنيه</small></span></label>
@@ -126,7 +127,7 @@
     <label class="choice"><input type="radio" name="service" value="system"><span>سيستم<small>من 5000 جنيه</small></span></label>
    </div></fieldset>
   <div class="field"><label for="f-brief">نبذة قصيرة عن اللي محتاجه</label><textarea id="f-brief" name="brief" rows="4" maxlength="1500" placeholder="نشاطك إيه؟ وعايز الموقع يعمل إيه؟"></textarea><small class="count" id="count">0 / 1500</small></div>
-  <div class="field"><label for="f-want">لو عندك ميعاد محدد تحتاج الشغل فيه (اختياري)</label><input id="f-want" name="deadline" type="date" dir="ltr"></div>
+  <div class="field"><label for="f-want">لو عندك ميعاد محدد تحتاج الشغل فيه (اختياري)</label><input id="f-want" name="deadline" type="date" lang="ar-EG" dir="ltr" aria-describedby="wantHint"><small class="hint" id="wantHint">اختياري، لو عندك ميعاد محدد</small></div>
   <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn primary submit" type="submit" id="submitBtn">ابعت الطلب</button>
   <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -161,6 +162,7 @@
  </form>
 </section>
 <a class="wa-fab" href="https://wa.me/201500522825?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B3%D9%87%D9%84%D9%8A%20%D9%88%D9%8A%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A." target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب"><span aria-hidden="true">واتساب</span></a>
+<div class="mbar" id="mbar"><a class="mb-wa" href="https://wa.me/201500522825" target="_blank" rel="noopener noreferrer">واتساب مباشر</a><a class="mb-form" href="#order">نموذج الطلب</a><button type="button" class="mb-chat" id="mbChat" aria-label="شات الموقع">💬</button></div>
 <button type="button" class="totop" id="totop" aria-label="للأعلى">↑</button>
 
 <dialog id="modal" class="modal" aria-label="مشغل الفيديو">
