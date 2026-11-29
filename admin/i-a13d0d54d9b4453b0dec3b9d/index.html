@@ -119,10 +119,10 @@ r(6,'Site','الموقع','c6','عميل تجريبي 6','','أنا سجلت ط�
 r(10,'Upwork','Sahly Web','c7','عميل تجريبي 7','up_demo_7','Hi, can you build a booking site?',2,'new'),
 r(11,'Fiverr','@sahlyweb','c8','عميل تجريبي 8','fv_demo_8','عايز أعرف مدة التسليم',3,'new'),
 r(12,'Khamsat','Sahly Web','c9','عميل تجريبي 9','kh_demo_9','السلام عليكم، عندك خدمة متجر؟',12,'new','in',true),
-r(8,'WhatsApp','واتساب سهلي ويب','c1','','201000000001','أهلاً، الأسعار على الموقع وهنأكد التفاصيل على واتساب.',0.1,'new','out',true)]}
-var IDRE=/^(wa:\+?\d{6,15}|ig:[A-Za-z0-9_.-]{1,64}|igc:[A-Za-z0-9_.-]{1,64}|fb:[A-Za-z0-9_.-]{1,64}|tt:[A-Za-z0-9_.-]{1,64}|yt:[A-Za-z0-9_.-]{1,64}|web:[A-Za-z0-9_.-]{1,64})$/;
-function adapt(r){if(r.direction==='status')return null;if(!DEMO&&!IDRE.test(String(r.conversation_id||'')))return null;var k=key(r.channel);var hd=String(r.contact_handle||'');if(!CORE[k]&&!OTHER[k])S.names[k]=String(r.channel||k);
- return{platform:k,account:r.account||'',thread_id:String(r.conversation_id||hd||r.external_message_id),sender:r.contact_name||hd||'مجهول',text:r.text||('['+(r.message_type||'مرفق')+']'),time:r.received_at,status:r.status||'new',direction:r.direction==='out'?'out':'in',contact:hd,seen:r.seen_at||'',ch:r.channel,cid:r.conversation_id,ext:r.external_message_id,mt:r.message_type}}
+(/bad=1/.test(location.search)?r(13,'Instagram','@sahlyweb','zz:1','مجهول تجريبي','ig_demo_13','تعليق برقم غير معروف',4,'new','in',false,'comment'):null),r(14,'Instagram','@sahlyweb','igc:178:99','معلّق تجريبي','ig_demo_14','تعليق على ريل',6,'new','in',false,'comment'),r(8,'WhatsApp','واتساب سهلي ويب','c1','','201000000001','أهلاً، الأسعار على الموقع وهنأكد التفاصيل على واتساب.',0.1,'new','out',true)]}
+var IDRE=/^(wa|ig|igc|fb|tt|yt|ln|x|site|web|up|pph|ms|fl|fv|kh|kb|gbp|bh|ph|cb|cl|gh):[A-Za-z0-9_.:@+\-]{1,120}$/;
+function adapt(r){if(r.direction==='status')return null;var okid=IDRE.test(String(r.conversation_id||''))||(DEMO&&!/zz:/.test(String(r.conversation_id)));var k=key(r.channel);var hd=String(r.contact_handle||'');if(!CORE[k]&&!OTHER[k])S.names[k]=String(r.channel||k);
+ return{platform:k,account:r.account||'',thread_id:String(r.conversation_id||hd||r.external_message_id),sender:r.contact_name||hd||'مجهول',text:r.text||('['+(r.message_type||'مرفق')+']'),time:r.received_at,status:r.status||'new',direction:r.direction==='out'?'out':'in',contact:hd,seen:r.seen_at||'',ch:r.channel,cid:r.conversation_id,ext:r.external_message_id,mt:r.message_type,okid:okid}}
 function threads(){var m={};S.rows.forEach(function(r){var k=r.platform+'|'+r.thread_id;var t=m[k]||(m[k]={key:k,platform:r.platform,account:r.account,thread_id:r.thread_id,sender:r.sender,msgs:[],status:'archived',last:0,contact:'',unread:0});t.msgs.push(r);var ts=+new Date(r.time);if(ts>=t.last){t.last=ts;t.status=r.status;t.preview=(r.direction==='out'?'أنت: ':'')+r.text;t.lastOut=r.direction==='out'}if(r.direction!=='out'){t.sender=r.sender;if(!r.seen)t.unread++}if(r.contact)t.contact=r.contact;if(r.account)t.account=r.account});
  return Object.keys(m).map(function(k){m[k].msgs.sort(function(a,b){return new Date(a.time)-new Date(b.time)});return m[k]}).sort(function(a,b){return b.last-a.last})}
 function vis(t){if(S.plat!=='all'&&t.platform!==S.plat)return false;if(S.stat!=='all'&&t.status!==S.stat)return false;if(S.q){var s=(t.sender+' '+t.account+' '+t.msgs.map(function(x){return x.text}).join(' ')).toLowerCase();if(s.indexOf(S.q.toLowerCase())<0)return false}return true}
@@ -138,10 +138,11 @@ function chips(){var all=threads();function cnt(p){return all.filter(function(t)
  var T=$('#stat');clear(T);
  [['new','محتاج رد'],['replied','اتردّ عليه'],['archived','مؤرشف'],['all','الكل']].forEach(function(p){T.appendChild(el('button',{type:'button',cls:'chip','data-s':p[0],'aria-pressed':String(S.stat===p[0]),text:p[1]}))})}
 function pf(t){return el('span',{cls:'pf'+(t.platform==='whatsapp'?' wa':''),text:pname(t.platform)})}
+function bad(t){return t.msgs.some(function(m){return m.okid===false})?el('span',{cls:'pf',title:'رقم المحادثة مش بالشكل المتوقع',text:'id غير معروف'}):null}
 function render(){chips();var l=threads().filter(vis);var L=$('#list');clear(L);
  if(!l.length)L.appendChild(el('div',{cls:'empty',text:'مفيش رسائل هنا.'}));
  l.forEach(function(t){var b=el('button',{type:'button',cls:'th'+(t.unread?' unread':''),'data-k':t.key,'aria-current':String(S.sel===t.key)});
-  b.appendChild(el('div',{cls:'row'},[pf(t),el('b',{text:t.sender}),el('small',{text:fmt(t.last)})]));
+  b.appendChild(el('div',{cls:'row'},[pf(t),bad(t),el('b',{text:t.sender}),el('small',{text:fmt(t.last)})]));
   if(t.account)b.appendChild(el('div',{cls:'acc',text:t.account}));
   var pv=el('div',{cls:'pv'});if(t.status==='replied'||t.lastOut)pv.appendChild(el('span',{cls:'tick',title:'اتردّ عليه',text:'✓✓'}));pv.appendChild(document.createTextNode(t.preview||''));
   var r=el('div',{cls:'row'},[pv]);if(t.unread)r.appendChild(el('span',{cls:'dot','aria-label':'غير مقروء',text:String(t.unread)}));b.appendChild(r);L.appendChild(b)});
@@ -150,7 +151,7 @@ function render(){chips();var l=threads().filter(vis);var L=$('#list');clear(L);
 function pane(){var t=threads().filter(function(x){return x.key===S.sel})[0];var p=$('#pane');clear(p);$('#cols').classList.toggle('open',!!t);
  if(!t){p.appendChild(el('div',{cls:'empty',text:'اختار محادثة من القايمة.'}));return}
  var ph=String(t.contact||'').replace(/\D/g,'').replace(/^0/,'20');
- p.appendChild(el('div',{cls:'row'},[el('button',{type:'button',cls:'btn alt back',id:'back',text:'رجوع'}),el('h2',{text:t.sender}),pf(t)]));
+ p.appendChild(el('div',{cls:'row'},[el('button',{type:'button',cls:'btn alt back',id:'back',text:'رجوع'}),el('h2',{text:t.sender}),pf(t),bad(t)]));
  if(t.account)p.appendChild(el('div',{cls:'acc',text:t.account}));
  var M=el('div',{cls:'msgs'});t.msgs.forEach(function(m){var d=el('div',{cls:'m'+(m.direction==='out'?' out':'')});if(m.mt==='comment')d.appendChild(el('small',{text:'تعليق'}));d.appendChild(document.createTextNode(m.text));d.appendChild(el('small',{text:fmt(m.time)+(m.direction==='out'?' ✓✓':'')}));M.appendChild(d)});p.appendChild(M);
  p.appendChild(el('textarea',{id:'reply',rows:'3',placeholder:'اكتب ردك هنا','aria-label':'الرد'}));
@@ -158,7 +159,7 @@ function pane(){var t=threads().filter(function(x){return x.key===S.sel})[0];var
  if(t.platform==='whatsapp'&&ph.length>=8&&ph.length<=15)A.appendChild(el('a',{cls:'btn wa',id:'wa',target:'_blank',rel:'noopener noreferrer',href:'https://wa.me/'+ph,text:'فتح واتساب بالرد'}));
  A.appendChild(el('button',{type:'button',cls:'btn',id:'done',text:'تم الرد'}));A.appendChild(el('button',{type:'button',cls:'btn alt',id:'arch',text:'أرشفة'}));p.appendChild(A);
  p.appendChild(el('p',{cls:'msg',text:'"مقروءة" هنا معناها إنك فتحت المحادثة في الصندوق، مش إن العميل قرا ردك. الرد مش بيتخزن في الشيت.'}))}
-function write(t,fields){var first=t.msgs[0];var o=Object.assign({channel:first.ch,conversation_id:first.cid},fields);if(DEMO)return Promise.resolve();return call('inbox_update',o).then(function(d){if(!d||!d.ok)toast('مش اتحفظ، جرّب تاني')}).catch(function(){toast('مفيش اتصال')})}
+function write(t,fields){var first=t.msgs[0];if(first.okid===false){toast('الرقم ده مش معروف: مش هيتحفظ');return Promise.resolve()}var o=Object.assign({channel:first.ch,conversation_id:first.cid},fields);if(DEMO)return Promise.resolve();return call('inbox_update',o).then(function(d){if(!d||!d.ok)toast('مش اتحفظ، جرّب تاني')}).catch(function(){toast('مفيش اتصال')})}
 function markSeen(t){var now=new Date().toISOString();var ch=false;t.msgs.forEach(function(m){if(m.direction!=='out'&&!m.seen){m.seen=now;ch=true}});if(ch)write(t,{seen_at:now})}
 function setStatus(t,st){t.msgs.forEach(function(m){m.status=st});render();return write(t,{status:st,assigned_to:'owner'})}
 document.addEventListener('change',function(e){if(e.target.id==='more'){S.plat=e.target.value||'all';render()}});
@@ -172,12 +173,12 @@ document.addEventListener('click',function(e){var c=e.target.closest('button,a')
   else if(c.id==='wa'){c.href=c.href.split('?')[0]+'?text='+encodeURIComponent(v)}
   else if(c.id==='done'){setStatus(t,'replied')}else if(c.id==='arch'){setStatus(t,'archived');S.sel=null;render()}}});
 $('#q').addEventListener('input',function(e){S.q=e.target.value;render()});
-function load(more){if(DEMO){S.rows=demoRows().map(adapt).filter(Boolean);if(/open=1/.test(location.search)){var f=threads().filter(function(x){return x.platform==='instagram'})[0];if(f){S.sel=f.key;markSeen(f)}}render();return}
+function load(more){if(DEMO){S.rows=demoRows().filter(Boolean).map(adapt).filter(Boolean);if(/open=1/.test(location.search)){var f=threads().filter(function(x){return x.platform==='instagram'})[0];if(f){S.sel=f.key;markSeen(f)}}render();return}
  var off=more?S.off:0;
  call('inbox_list',{limit:100,offset:off}).then(function(d){if(d&&d.ok){var rows=(d.rows||[]).map(adapt).filter(Boolean);S.rows=more?S.rows.concat(rows):rows;S.off=off+(d.rows||[]).length;S.more=(d.rows||[]).length>=100;$('#appMsg').textContent='';render()}else{$('#appMsg').className='msg err';$('#appMsg').textContent='الصندوق لسه مش متوصّل بالخادم.'}}).catch(function(){$('#appMsg').className='msg err';$('#appMsg').textContent='مفيش اتصال بالخادم.'})}
 function show(){$('#loginView').hidden=true;$('#app').hidden=false;$('#logout').hidden=DEMO;load()}
 function login(){pass=$('#pass').value||pass;var m=$('#loginMsg');m.className='msg';m.textContent='بنتأكد...';
- call('inbox_login').then(function(d){if(d.ok){show()}else{m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى 10 دقايق.':'الباسكود غلط.'}}).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم.'})}
+ call('inbox_login').then(function(d){if(d.ok){show()}else{m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى دقيقة وجرّب تاني.':'الباسكود غلط.'}}).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم.'})}
 $('#loginBtn').addEventListener('click',login);$('#pass').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
 $('#logout').addEventListener('click',function(){location.reload()});
 if(DEMO){$('#demoBar').hidden=false;show()}else{$('#loginView').hidden=false}
