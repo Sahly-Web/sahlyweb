@@ -161,3 +161,6 @@ h1, h2, h3 { font-weight: 700; color: var(--navy); }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+.sw { grid-template-columns: minmax(0, 1fr); }
+.sec { min-width: 0; }
+html, body { overflow-x: clip; }
