@@ -115,7 +115,7 @@
     function poll() {
       if (box.hidden || document.hidden) return;
       if (Date.now() - last > 30 * 60 * 1000) { stop(); return; }
-      fetch(API + '?action=chat_poll&sid=' + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) draw(d.messages); }).catch(function () {});
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'chat_poll', sid: sid }) }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) draw(d.messages); }).catch(function () {});
     }
     function start() { stop(); poll(); timer = setInterval(poll, 10000); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
