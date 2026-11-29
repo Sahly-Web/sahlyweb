@@ -46,7 +46,7 @@ a{color:var(--blue)}
 /* الهيرو */
 .hero{display:grid;gap:20px;padding:72px 0 56px;max-width:660px}
 .eyebrow{color:var(--blue);font-size:15px;font-weight:700}
-.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.4}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.4;text-wrap:balance}
 .lead{font-size:18px;color:var(--ink2);max-width:36em}
 
 /* السكاشن */
@@ -135,7 +135,7 @@ form{position:relative;overflow:hidden}
 .social{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;list-style:none;margin:0;padding:0}
 .social a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:10px;color:var(--navy);font-weight:600;text-decoration:none}
 .social a:hover{color:var(--blue);text-decoration:underline}
-.foot bdi{color:var(--ink2)}
+.foot bdi{color:var(--ink2);white-space:nowrap;display:inline-block}
 
 /* عائم واحد على الديسكتوب */
 .wa-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--wa);color:#073b1d;font-weight:700;text-decoration:none;border:1px solid rgba(0,0,0,.08)}
@@ -171,7 +171,7 @@ form{position:relative;overflow:hidden}
 
 @media(min-width:720px){
   .sw{gap:96px;padding-top:32px}
-  .hero{padding:96px 0 72px}
+  .hero{padding:96px 0 72px;max-width:860px}
   .g3,.steps{grid-template-columns:repeat(3,1fr)}
   .vstrip{gap:20px}
   .vid h3{font-size:15px}
