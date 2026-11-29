@@ -30,22 +30,13 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function renderVideos(list) {
     if (!list || !list.length) return;
-    rail.innerHTML = list.map(function (v) {
+    rail.innerHTML = list.slice(0, 3).map(function (v) {
       return '<article class="vid"><button type="button" class="thumb" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '" aria-label="شغّل الفيديو: ' + esc(v.title) + '"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="270" height="480"><span class="play" aria-hidden="true">▶</span></button><h3>' + esc(v.title) + '</h3><span class="date">' + ago(v.published) + '</span></article>';
     }).join('');
   }
   // أحدث الفيديوهات من قناة يوتيوب (بدون تعديل يدوي). لو الخادم مش متاح بتفضل القائمة الموجودة في الصفحة.
   fetch(API + '?action=videos').then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) renderVideos(d.videos); }).catch(function () {});
-  function slide(dir) { rail.scrollBy({ left: dir * -(rail.clientWidth * 0.8), behavior: 'smooth' }); }
-  $('#vnext').addEventListener('click', function () { slide(1); });
-  $('#vprev').addEventListener('click', function () { slide(-1); });
 
-  /* ---------- تبديل الكلمة (من غير كتابة حرف حرف عشان ما تتقطعش) ---------- */
-  var words = ['موقع', 'متجر إلكتروني', 'سيستم', 'بورتفوليو'], wi = 0, tEl = $('#typed');
-  tEl.textContent = words[0];
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(function () { wi = (wi + 1) % words.length; tEl.textContent = words[wi]; }, 2400);
-  }
   /* قايمة الموبايل + زر الشات في الشريط السفلي */
   var bg = $('#burger'), topEl = $('#top');
   if (bg) {
@@ -53,22 +44,8 @@
     document.querySelectorAll('#mainNav a').forEach(function (a) { a.addEventListener('click', function () { topEl.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { topEl.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); } });
   }
+  var chatOpen = $('#chatOpen'); if (chatOpen) chatOpen.addEventListener('click', function () { $('#chatFab').click(); });
   var mbChat = $('#mbChat'); if (mbChat) mbChat.addEventListener('click', function () { $('#chatFab').click(); });
-
-  /* ---------- ظهور تدريجي + شريط التقدم + الهيدر ---------- */
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.08 }) : null;
-  document.querySelectorAll('.reveal').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); });
-  var prog = $('#progress'), top = $('#top'), totop = $('#totop');
-  function onScroll() {
-    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
-    top.classList.toggle('stuck', h.scrollTop > 10);
-    totop.classList.toggle('show', h.scrollTop > 600);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  totop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   /* ---------- اختيار الباقة يملأ النموذج ---------- */
   document.querySelectorAll('.pick').forEach(function (b) {
