@@ -122,6 +122,7 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
  <div class="bar-tools">
   <input id="q" type="search" placeholder="دوّر بالاسم أو الموبايل أو التفاصيل" aria-label="بحث في الطلبات">
   <button class="btn teal" id="addOrder" type="button">+ طلب جديد</button>
+  <button class="btn out" id="csvBtn" type="button" style="color:var(--navy)">تصدير CSV</button>
  </div>
  <div class="filters" id="filters" role="group" aria-label="فلتر الحالة" style="margin-top:10px"></div>
  <p class="tag" id="ocount" style="margin:8px 0"></p>
@@ -308,6 +309,17 @@ $('#dform').addEventListener('submit',function(e){
   if(!d.ok){m.className='msg err';m.textContent=d.error==='date'?'التاريخ مش صحيح.':'معرفناش نحفظ. جرّب تاني.';return}
   dlg.close();toast(d.calendar==='error'?'اتحفظ. بس تقويم جوجل مش متصل لسه.':(due?'اتحفظ واتحدث في التقويم':'اتحفظ'));loadOrders()
  }).catch(function(){b.disabled=false;m.className='msg err';m.textContent='مفيش اتصال بالخادم.'})});
+
+/* ---------- تصدير CSV ---------- */
+$('#csvBtn').addEventListener('click',function(){
+ if(!S.orders.length){toast('مفيش طلبات للتصدير');return}
+ var cols=[['id','رقم الطلب'],['time','الوقت'],['name','الاسم'],['phone','الموبايل'],['service','المطلوب'],['brief','تفاصيل'],['ref','جاي منين'],['status','الحالة'],['due','موعد التسليم'],['want','الميعاد المطلوب من العميل'],['price','السعر'],['notes','ملاحظات']];
+ function q(v){v=String(v==null?'':v);return '"'+v.replace(/"/g,'""')+'"'}
+ var L=[cols.map(function(c){return q(c[1])}).join(',')];
+ S.orders.forEach(function(o){L.push(cols.map(function(c){return q(o[c[0]])}).join(','))});
+ var blob=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sahly-orders-'+S.today+'.csv';document.body.appendChild(a);a.click();a.remove();
+ toast('اتصدّر '+S.orders.length+' طلب')});
 
 /* ---------- calendar ---------- */
 var MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
