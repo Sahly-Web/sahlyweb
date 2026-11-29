@@ -77,36 +77,82 @@
     });
   });
 
-  /* ---------- نموذج الطلب ---------- */
+  // أحداث إحصائيات (GoatCounter): بتتجاهل لو السكريبت مش متحمّل
+  function gc(name, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true }); } catch (e) {} }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me"]') : null;
+    if (!a) return;
+    var sec = a.closest('section,header,footer,form'); var id = sec ? (sec.id || sec.tagName.toLowerCase()) : 'page';
+    gc('wa-click/' + id, 'WhatsApp click: ' + id);
+  });
+
+  /* ---------- نموذج الطلب (إرسال موثوق: إعادة محاولة + حفظ محلي + إعادة إرسال تلقائي) ---------- */
   var form = $('#orderForm'), st = $('#status'), btn = $('#submitBtn'), brief = $('#f-brief');
   brief.addEventListener('input', function () { $('#count').textContent = brief.value.length + ' / 1500'; });
   var ref = document.referrer || '';
+  var QKEY = 'sw_pending_orders';
+  function qGet() { try { var a = JSON.parse(localStorage.getItem(QKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function qSet(a) { try { localStorage.setItem(QKEY, JSON.stringify(a.slice(-5))); } catch (e) {} }
+  function qAdd(b) { var a = qGet().filter(function (x) { return x.cid !== b.cid; }); a.push(b); qSet(a); }
+  function qDel(cid) { qSet(qGet().filter(function (x) { return x.cid !== cid; })); }
+  function newCid() { return 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function digits(s) { return String(s).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // محاولة واحدة بمهلة 20 ثانية. بترجع true بس لو الخادم رد ok.
+  function tryOnce(body) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (timer) clearTimeout(timer); return !!(d && d.ok); })
+      .catch(function () { if (timer) clearTimeout(timer); return false; });
+  }
+  // 3 محاولات بفواصل 1.5 ثانية ثم 4 ثواني.
+  function sendReliable(body) {
+    return tryOnce(body).then(function (ok) {
+      if (ok) return true;
+      return wait(1500).then(function () { return tryOnce(body); }).then(function (ok2) {
+        if (ok2) return true;
+        return wait(4000).then(function () { return tryOnce(body); });
+      });
+    });
+  }
+  function flushQueue() {
+    var q = qGet(); if (!q.length) return;
+    q.reduce(function (p, b) { return p.then(function () { return tryOnce(b).then(function (ok) { if (ok) qDel(b.cid); }); }); }, Promise.resolve());
+  }
+  flushQueue();
+  window.addEventListener('online', flushQueue);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var n = form.name, p = form.phone;
+    var ph = digits(p.value);
     n.classList.toggle('bad', n.value.trim().length < 2);
-    p.classList.toggle('bad', p.value.replace(/\D/g, '').length < 7);
+    p.classList.toggle('bad', ph.replace(/\D/g, '').length < 7);
     if (n.classList.contains('bad') || p.classList.contains('bad')) { st.className = 'status err'; st.textContent = 'من فضلك اكتب الاسم ورقم موبايل صحيح.'; return; }
     btn.disabled = true; st.className = 'status'; st.textContent = 'بنبعت الطلب...';
-    var body = { action: 'order', name: n.value, phone: p.value, service: form.service.value, brief: brief.value, website: form.website.value, deadline: form.deadline.value, ref: ref };
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d && d.ok) { st.className = 'status ok'; st.textContent = 'وصلنا طلبك. هنتواصل معاك قريب على الرقم اللي كتبته.'; form.reset(); $('#count').textContent = '0 / 1500'; }
-        else throw new Error('x');
-      })
-      .catch(function () {
-        var svc = { portfolio: 'بورتفوليو / موقع شخصي (500 جنيه)', store: 'متجر إلكتروني (750 جنيه)', system: 'سيستم مخصص (من 5000 جنيه)' }[body.service] || body.service;
-        var t = 'أهلاً سهلي ويب، عايز عرض سعر.%0a' +
-          'الاسم: ' + encodeURIComponent(n.value) + '%0a' +
-          'رقمي: ' + encodeURIComponent(p.value) + '%0a' +
-          'محتاج: ' + encodeURIComponent(svc) +
-          (brief.value ? '%0aالتفاصيل: ' + encodeURIComponent(brief.value.slice(0, 400)) : '') +
-          (body.deadline ? '%0aالميعاد المطلوب: ' + encodeURIComponent(body.deadline) : '');
-        st.className = 'status err';
-        st.innerHTML = 'حصلت مشكلة في الإرسال. جرّب تاني، أو <a class="link" href="https://wa.me/201500522825?text=' + t + '" target="_blank" rel="noopener noreferrer">ابعت نفس الطلب على واتساب من هنا</a>.';
-      })
-      .then(function () { btn.disabled = false; });
+    var body = { action: 'order', cid: newCid(), name: n.value, phone: ph, service: form.service.value, brief: brief.value, website: form.website.value, deadline: form.deadline.value, ref: ref };
+    qAdd(body); // نحفظ نسخة قبل الإرسال عشان ما يضيعش
+    sendReliable(body).then(function (ok) {
+      if (ok) {
+        qDel(body.cid); gc('order_ok', 'Order sent');
+        st.className = 'status ok'; st.textContent = 'وصلنا طلبك. هنتواصل معاك قريب على الرقم اللي كتبته.';
+        form.reset(); $('#count').textContent = '0 / 1500';
+        return;
+      }
+      gc('order_failed', 'Order send failed (saved locally)');
+      var svc = { portfolio: 'بورتفوليو / موقع شخصي (500 جنيه)', store: 'متجر إلكتروني (750 جنيه)', system: 'سيستم مخصص (من 5000 جنيه)' }[body.service] || body.service;
+      var t = 'أهلاً سهلي ويب، عايز عرض سعر.%0a' +
+        'الاسم: ' + encodeURIComponent(n.value) + '%0a' +
+        'رقمي: ' + encodeURIComponent(ph) + '%0a' +
+        'محتاج: ' + encodeURIComponent(svc) +
+        (brief.value ? '%0aالتفاصيل: ' + encodeURIComponent(brief.value.slice(0, 400)) : '') +
+        (body.deadline ? '%0aالميعاد المطلوب: ' + encodeURIComponent(body.deadline) : '');
+      st.className = 'status err';
+      st.innerHTML = 'النت أو الخادم مش ثابتين دلوقتي. طلبك محفوظ على جهازك وهنبعته تلقائيًا أول ما الاتصال يرجع (سيب الصفحة مفتوحة). ولو مستعجل، <a class="link" href="https://wa.me/201500522825?text=' + t + '" target="_blank" rel="noopener noreferrer">ابعت نفس الطلب على واتساب من هنا</a>.';
+      form.reset(); $('#count').textContent = '0 / 1500';
+      setTimeout(flushQueue, 30000); setTimeout(flushQueue, 90000);
+    }).then(function () { btn.disabled = false; });
   });
 
 
