@@ -88,7 +88,7 @@
     p.classList.toggle('bad', p.value.replace(/\D/g, '').length < 7);
     if (n.classList.contains('bad') || p.classList.contains('bad')) { st.className = 'status err'; st.textContent = 'من فضلك اكتب الاسم ورقم موبايل صحيح.'; return; }
     btn.disabled = true; st.className = 'status'; st.textContent = 'بنبعت الطلب...';
-    var body = { action: 'order', name: n.value, phone: p.value, service: form.service.value, brief: brief.value, website: form.website.value, ref: ref };
+    var body = { action: 'order', name: n.value, phone: p.value, service: form.service.value, brief: brief.value, website: form.website.value, deadline: form.deadline.value, ref: ref };
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -98,6 +98,41 @@
       .catch(function () { st.className = 'status err'; st.textContent = 'حصلت مشكلة في الإرسال. جرّب تاني أو كلمنا على واتساب.'; })
       .then(function () { btn.disabled = false; });
   });
+
+
+  /* ---------- شات بسيط (رسائل نصية بس) ---------- */
+  (function () {
+    var fab = $('#chatFab'), box = $('#chatBox'), msgs = $('#chatMsgs'), form = $('#chatForm'), inp = $('#chatIn'), cst = $('#chatSt'), timer = null, seen = -1, last = Date.now();
+    var sid = ''; try { sid = localStorage.getItem('sw_chat'); if (!sid || !/^[A-Za-z0-9]{16,40}$/.test(sid)) { sid = ''; var a = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < a.length; i++) sid += 'abcdefghijkmnpqrstuvwxyz23456789'.charAt(a[i] % 32); localStorage.setItem('sw_chat', sid); } } catch (e) { sid = ''; }
+    if (!sid) { fab.hidden = true; return; }
+    function draw(list) {
+      if (list.length === seen) return; seen = list.length;
+      var note = msgs.querySelector('.chat-note');
+      msgs.innerHTML = ''; if (note) msgs.appendChild(note);
+      list.forEach(function (m) { var p = document.createElement('p'); p.className = 'cb ' + (m.from === 'owner' ? 'o' : 'v'); p.textContent = m.msg; msgs.appendChild(p); });
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+    function poll() {
+      if (box.hidden || document.hidden) return;
+      if (Date.now() - last > 30 * 60 * 1000) { stop(); return; }
+      fetch(API + '?action=chat_poll&sid=' + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) draw(d.messages); }).catch(function () {});
+    }
+    function start() { stop(); poll(); timer = setInterval(poll, 10000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    msgs.insertAdjacentHTML('beforeend', '');
+    fab.addEventListener('click', function () { box.hidden = !box.hidden; fab.setAttribute('aria-expanded', String(!box.hidden)); if (!box.hidden) { last = Date.now(); start(); setTimeout(function () { inp.focus(); }, 50); } else stop(); });
+    $('#chatClose').addEventListener('click', function () { box.hidden = true; fab.setAttribute('aria-expanded', 'false'); stop(); fab.focus(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { box.hidden = true; fab.setAttribute('aria-expanded', 'false'); stop(); fab.focus(); } });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); var t = inp.value.trim(); if (!t) return;
+      $('#chatSend').disabled = true; cst.textContent = '';
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'chat_send', sid: sid, msg: t, name: $('#chatName').value, website: form.website.value }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.ok) { inp.value = ''; last = Date.now(); seen = -1; poll(); } else cst.textContent = d && d.error === 'rate' ? 'رسائل كتير. جرّب بعد شوية.' : 'مبعتتش. جرّب تاني أو كلمنا على واتساب.'; })
+        .catch(function () { cst.textContent = 'مفيش اتصال. جرّب تاني.'; })
+        .then(function () { $('#chatSend').disabled = false; });
+    });
+  })();
 
   /* ---------- تسجيل الزيارة ---------- */
   try {
