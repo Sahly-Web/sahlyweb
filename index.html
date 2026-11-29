@@ -18,7 +18,7 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top" id="top"><div class="wrap topin">
  <a class="brand" href="#" aria-label="سهلي ويب Sahly Web"><img src="images/logo.png" alt="سهلي ويب Sahly Web" width="160" height="40"></a>
- <nav class="nav" aria-label="أقسام الصفحة"><a href="#what">الخدمات</a><a href="#videos">فيديوهات</a><a href="#packages">الأسعار</a><a href="#how">طريقة الشغل</a><a href="#order" class="navcta">اطلب عرض سعر</a></nav>
+ <nav class="nav" aria-label="أقسام الصفحة"><a href="#what">الخدمات</a><a href="#videos">فيديوهات</a><a href="#packages">الأسعار</a><a href="#how">طريقة الشغل</a><a href="#faq">أسئلة</a><a href="#order" class="navcta">اطلب عرض سعر</a></nav>
 </div></header>
 <div class="band"><div class="orb o1"></div><div class="orb o2"></div><div class="wrap">
 <section class="hero">
@@ -67,6 +67,17 @@
  </ol>
 </section>
 
+<section id="faq" class="sec reveal">
+ <h2>أسئلة بتتسأل كتير</h2>
+ <div class="faq">
+  <details><summary>السعر بيشمل إيه؟</summary><p>الأسعار بالجنيه المصري وموضحة في الباقات. السعر لا يشمل الدومين.</p></details>
+  <details><summary>لازم أدفع على سيرفر؟</summary><p>لا. ممكن نشتغل على سيرفر مجاني أو جوجل شيت. ولو حابب سيرفر مدفوع بتشتريه بنفسك.</p></details>
+  <details><summary>هستلم الشغل إمتى؟</summary><p>بعد ما نفهم المطلوب بنتفق معاك على موعد تسليم محدد لطلبك، وبنتابعه عندنا للمتابعة والتذكير.</p></details>
+  <details><summary>الموقع بيشتغل بالعربي والإنجليزي وعلى الموبايل؟</summary><p>أيوه. بنصمم لكل الأجهزة، بالعربي والإنجليزي، مع وضع ليلي ونهاري، وأكتر من عملة لو عملاءك في أكتر من بلد.</p></details>
+  <details><summary>أبدأ إزاي؟</summary><p>املا نموذج طلب عرض السعر تحت، أو كلمنا على واتساب وقولنا نشاطك إيه وإنت عايز موقع ولا متجر.</p></details>
+ </div>
+</section>
+
 <section id="order" class="sec reveal">
  <h2>اطلب عرض سعر</h2>
  <p class="sub">املا البيانات دي ونتواصل معاك. أو كلمنا مباشرة على واتساب.</p>
@@ -80,6 +91,7 @@
     <label class="choice"><input type="radio" name="service" value="system"><span>سيستم<small>من 5000 جنيه</small></span></label>
    </div></fieldset>
   <div class="field"><label for="f-brief">نبذة قصيرة عن اللي محتاجه</label><textarea id="f-brief" name="brief" rows="4" maxlength="1500" placeholder="نشاطك إيه؟ وعايز الموقع يعمل إيه؟"></textarea><small class="count" id="count">0 / 1500</small></div>
+  <div class="field"><label for="f-want">لو عندك ميعاد محدد تحتاج الشغل فيه (اختياري)</label><input id="f-want" name="deadline" type="date" dir="ltr"></div>
   <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn primary submit" type="submit" id="submitBtn">ابعت الطلب</button>
   <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -99,6 +111,17 @@
 </footer>
 </main>
 
+<button type="button" class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatBox">💬 كلمنا هنا</button>
+<section class="chat" id="chatBox" hidden aria-label="شات سهلي ويب">
+ <div class="chat-h"><b>شات سهلي ويب</b><button type="button" id="chatClose" aria-label="إغلاق الشات">×</button></div>
+ <div class="chat-m" id="chatMsgs" aria-live="polite"><p class="chat-note">اكتب رسالتك وهنرد عليك هنا. رسائل نصية بس: ماتكتبش بيانات دفع أو كلمات سر. بعد ما تقفل الصفحة ممكن ماتلاقيش الرد، فاكتب رقمك لو عايزنا نكلمك.</p></div>
+ <form class="chat-f" id="chatForm" autocomplete="off">
+  <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="text" id="chatName" maxlength="60" placeholder="اسمك (اختياري)" aria-label="اسمك (اختياري)">
+  <div class="chat-r"><input type="text" id="chatIn" maxlength="600" placeholder="اكتب رسالتك" aria-label="رسالتك" required><button class="btn primary" type="submit" id="chatSend">إرسال</button></div>
+  <p class="chat-s" id="chatSt" role="status"></p>
+ </form>
+</section>
 <a class="wa-fab" href="https://wa.me/201500522825?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B3%D9%87%D9%84%D9%8A%20%D9%88%D9%8A%D8%A8%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A." target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب"><span aria-hidden="true">واتساب</span></a>
 <button type="button" class="totop" id="totop" aria-label="للأعلى">↑</button>
 
