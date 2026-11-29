@@ -1,29 +1,111 @@
 (function () {
-  var modal = document.getElementById('modal');
-  var player = document.getElementById('player');
-  var title = document.getElementById('mtitle');
-  var link = document.getElementById('mlink');
+  // رابط الخادم (Google Apps Script). ده رابط عام، مفيش فيه أي سر.
+  var API = 'https://script.google.com/macros/s/AKfycby2yoRs_vKL4BVb-CLpWY-BtDqwsPdtj-Ab3MLwWtlg_V1hoM_DLvChvHgkKGn65iX1dQ/exec';
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- مشغل الفيديو ---------- */
+  var modal = $('#modal'), player = $('#player'), mtitle = $('#mtitle'), mlink = $('#mlink');
   function openVideo(id, t) {
     player.innerHTML = '';
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
-    f.title = t;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.allowFullscreen = true;
+    f.title = t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     player.appendChild(f);
-    title.textContent = t;
-    link.href = 'https://www.youtube.com/shorts/' + id;
+    mtitle.textContent = t;
+    mlink.href = 'https://www.youtube.com/watch?v=' + id;
     if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
   }
-  function closeVideo() {
-    player.innerHTML = '';
-    if (modal.open) modal.close();
-  }
-  document.querySelectorAll('.thumb').forEach(function (b) {
-    b.addEventListener('click', function () { openVideo(b.dataset.id, b.dataset.title); });
-  });
-  document.getElementById('mclose').addEventListener('click', closeVideo);
+  function closeVideo() { player.innerHTML = ''; if (modal.open) modal.close(); }
+  $('#mclose').addEventListener('click', closeVideo);
   modal.addEventListener('close', function () { player.innerHTML = ''; });
   modal.addEventListener('click', function (e) { if (e.target === modal) closeVideo(); });
+  var rail = $('#rail');
+  rail.addEventListener('click', function (e) {
+    var b = e.target.closest('.thumb'); if (b) openVideo(b.dataset.id, b.dataset.title);
+  });
+  function ago(d) {
+    try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T12:00:00')); } catch (e) { return d; }
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderVideos(list) {
+    if (!list || !list.length) return;
+    rail.innerHTML = list.map(function (v) {
+      return '<article class="vid"><button type="button" class="thumb" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '" aria-label="شغّل الفيديو: ' + esc(v.title) + '"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="270" height="480"><span class="play" aria-hidden="true">▶</span></button><h3>' + esc(v.title) + '</h3><span class="date">' + ago(v.published) + '</span></article>';
+    }).join('');
+  }
+  // أحدث الفيديوهات من قناة يوتيوب (بدون تعديل يدوي). لو الخادم مش متاح بتفضل القائمة الموجودة في الصفحة.
+  fetch(API + '?action=videos').then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) renderVideos(d.videos); }).catch(function () {});
+  function slide(dir) { rail.scrollBy({ left: dir * -(rail.clientWidth * 0.8), behavior: 'smooth' }); }
+  $('#vnext').addEventListener('click', function () { slide(1); });
+  $('#vprev').addEventListener('click', function () { slide(-1); });
+
+  /* ---------- كتابة متحركة ---------- */
+  var words = ['موقع', 'متجر إلكتروني', 'سيستم', 'بورتفوليو'], wi = 0, ci = 0, del = false, tEl = $('#typed');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    (function tick() {
+      var w = words[wi];
+      ci += del ? -1 : 1; tEl.textContent = w.slice(0, ci) || '\u200b';
+      var t = del ? 50 : 110;
+      if (!del && ci === w.length) { del = true; t = 1400; }
+      else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; t = 300; }
+      setTimeout(tick, t);
+    })();
+  }
+
+  /* ---------- ظهور تدريجي + شريط التقدم + الهيدر ---------- */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 }) : null;
+  document.querySelectorAll('.reveal').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); });
+  var prog = $('#progress'), top = $('#top'), totop = $('#totop');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    top.classList.toggle('stuck', h.scrollTop > 10);
+    totop.classList.toggle('show', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  totop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- اختيار الباقة يملأ النموذج ---------- */
+  document.querySelectorAll('.pick').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = document.querySelector('input[name=service][value=' + b.dataset.svc + ']'); if (r) r.checked = true;
+      $('#order').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () { $('#f-name').focus({ preventScroll: true }); }, 600);
+    });
+  });
+
+  /* ---------- نموذج الطلب ---------- */
+  var form = $('#orderForm'), st = $('#status'), btn = $('#submitBtn'), brief = $('#f-brief');
+  brief.addEventListener('input', function () { $('#count').textContent = brief.value.length + ' / 1500'; });
+  var ref = document.referrer || '';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = form.name, p = form.phone;
+    n.classList.toggle('bad', n.value.trim().length < 2);
+    p.classList.toggle('bad', p.value.replace(/\D/g, '').length < 7);
+    if (n.classList.contains('bad') || p.classList.contains('bad')) { st.className = 'status err'; st.textContent = 'من فضلك اكتب الاسم ورقم موبايل صحيح.'; return; }
+    btn.disabled = true; st.className = 'status'; st.textContent = 'بنبعت الطلب...';
+    var body = { action: 'order', name: n.value, phone: p.value, service: form.service.value, brief: brief.value, website: form.website.value, ref: ref };
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) { st.className = 'status ok'; st.textContent = 'وصلنا طلبك. هنتواصل معاك قريب على الرقم اللي كتبته.'; form.reset(); $('#count').textContent = '0 / 1500'; }
+        else throw new Error('x');
+      })
+      .catch(function () { st.className = 'status err'; st.textContent = 'حصلت مشكلة في الإرسال. جرّب تاني أو كلمنا على واتساب.'; })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- تسجيل الزيارة ---------- */
+  try {
+    if (!localStorage.getItem('sw_owner')) {
+      var vid = localStorage.getItem('sw_vid');
+      if (!vid) { vid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('sw_vid', vid); }
+      fetch(API, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'visit', vid: vid, page: location.pathname, ref: ref, lang: navigator.language, screen: screen.width + 'x' + screen.height, ua: navigator.userAgent }) }).catch(function () {});
+    }
+  } catch (e) {}
 })();
