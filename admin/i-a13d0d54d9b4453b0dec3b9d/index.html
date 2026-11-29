@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>صندوق الرسائل الموحد | سهلي ويب</title>
+<link rel="icon" type="image/png" href="../../images/icon.png">
+<meta name="theme-color" content="#0D3B66">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#0D3B66;--blue:#3A86FF;--ice:#E0F0FF;--teal:#00C49F;--hair:#CFE3F7;--ink2:#4A6684;--red:#d64545;--bg:#f3f8fe;--wa:#25D366}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:var(--navy);background:var(--bg);line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.top{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.top h1{margin:0;font-size:18px;flex:1}
+.top a,.top button{color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:10px;padding:8px 12px;text-decoration:none;font-size:14px;cursor:pointer}
+.demo{background:#fff7d6;color:#6b5200;text-align:center;padding:6px 12px;font-size:13px;border-bottom:1px solid #f0e0a0}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.bar{display:grid;gap:10px;margin-bottom:12px}
+input[type=search],input[type=password],select,textarea{width:100%;padding:11px 13px;border:1px solid var(--hair);border-radius:12px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--hair);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip .c{display:inline-block;min-width:20px;margin-inline-start:6px;padding:0 6px;border-radius:999px;background:var(--teal);color:var(--navy);font-size:12px;font-weight:700}
+.cols{display:grid;gap:12px}
+@media(min-width:800px){.cols{grid-template-columns:360px 1fr;align-items:start}}
+.list{display:grid;gap:8px}
+.th{display:grid;gap:4px;text-align:start;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:12px 14px;cursor:pointer;width:100%}
+.th[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 2px rgba(58,134,255,.2)}
+.th.new{border-inline-start:5px solid var(--teal)}
+.row{display:flex;gap:8px;align-items:center}
+.row b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--ink2)}
+.pf{font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;background:var(--ice);color:var(--navy)}
+.pf.wa{background:var(--wa);color:#073b1d}
+.pv{color:var(--ink2);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pane{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:14px;display:grid;gap:12px}
+.pane h2{margin:0;font-size:18px}
+.msgs{display:grid;gap:8px;max-height:46vh;overflow:auto}
+.m{max-width:88%;padding:9px 12px;border-radius:14px;background:var(--ice)}
+.m.out{background:var(--navy);color:#fff;justify-self:end}
+.m small{display:block;opacity:.7;font-size:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:var(--ice);color:var(--navy)}
+.btn.wa{background:var(--wa);color:#073b1d}
+.empty{text-align:center;color:var(--ink2);padding:28px}
+.msg{min-height:22px;font-size:14px;color:var(--ink2)}.msg.err{color:var(--red)}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--hair);border-radius:20px;padding:22px;display:grid;gap:12px}
+.toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;max-width:360px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:12px;text-align:center}
+.back{display:none}
+@media(max-width:799px){.cols.open .listcol{display:none}.cols:not(.open) .pane{display:none}.back{display:inline-flex}}
+.th.unread b{font-weight:800}.th.unread .pv{color:var(--navy);font-weight:700}
+.dot{background:var(--teal);color:var(--navy);border-radius:999px;min-width:22px;height:22px;padding:0 6px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.tick{color:var(--blue);margin-inline-end:4px;font-size:13px;letter-spacing:-3px}.acc{font-size:12px;color:var(--ink2)}
+.pv{flex:1;min-width:0}.chip.sel{appearance:auto;padding:6px 10px}
+.cols>*,.list,.listcol,.wrap,.bar{min-width:0}.th{min-width:0;overflow:hidden}.row{min-width:0}.bar,.chips{max-width:100%}.chip.sel{max-width:160px}
+</style>
+</head>
+<body>
+<header class="top"><h1>صندوق الرسائل الموحد</h1><button type="button" id="logout" hidden>خروج</button></header>
+<div class="demo" id="demoBar" hidden>وضع تجريبي: الرسائل دي أمثلة وهمية للشكل فقط، مفيش بيانات عملاء حقيقية.</div>
+
+<main id="loginView" class="login" hidden>
+ <h2 style="margin:0">دخول</h2>
+ <p style="margin:0;color:var(--ink2)">الصندوق محمي. اكتب الباسكود بتاع لوحة الإدارة.</p>
+ <input id="pass" type="password" placeholder="الباسكود" autocomplete="current-password" aria-label="الباسكود">
+ <button class="btn" id="loginBtn" type="button">دخول</button>
+ <p class="msg" id="loginMsg" role="status"></p>
+</main>
+
+<main id="app" class="wrap" hidden>
+ <div class="bar">
+  <input id="q" type="search" placeholder="دوّر بالاسم أو النص" aria-label="بحث">
+  <div class="chips" id="plat" role="group" aria-label="المنصة"></div>
+  <div class="chips" id="stat" role="group" aria-label="الحالة"></div>
+ </div>
+ <div class="cols" id="cols">
+  <div class="listcol"><div class="list" id="list"></div></div>
+  <section class="pane" id="pane" aria-live="polite"></section>
+ </div>
+ <p class="msg" id="appMsg" role="status"></p>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycby2yoRs_vKL4BVb-CLpWY-BtDqwsPdtj-Ab3MLwWtlg_V1hoM_DLvChvHgkKGn65iX1dQ/exec';
+var $=function(s){return document.querySelector(s)};
+var DEMO=/[?&]demo=1\b/.test(location.search);
+var pass='';
+/* المنصات: الأساسية بتظهر كأزرار، والباقي في قايمة "منصات تانية". أي قناة جديدة في الشيت بتظهر لوحدها. */
+var CORE={whatsapp:'واتساب',instagram:'إنستجرام',facebook:'فيسبوك',tiktok:'تيك توك',youtube:'يوتيوب',site:'الموقع'};
+var OTHER={linkedin:'لينكدإن',x:'X (تويتر)',upwork:'Upwork',peopleperhour:'PeoplePerHour',mostaql:'مستقل',freelancer:'Freelancer',fiverr:'Fiverr',khamsat:'خمسات',khbra:'خبرة',gbp:'Google Business',behance:'Behance',producthunt:'Product Hunt',crunchbase:'Crunchbase',clutch:'Clutch',github:'GitHub'};
+var ALIAS={'x (twitter)':'x',twitter:'x','google business profile':'gbp','google business':'gbp','khamsat (hsoub)':'khamsat','product hunt':'producthunt','people per hour':'peopleperhour','website':'site','company site':'site'};
+var S={rows:[],plat:'all',stat:'new',q:'',sel:null};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2400)}
+function call(action,extra){var b=Object.assign({action:action,passcode:pass},extra||{});return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function fmt(t){try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(t))}catch(e){return t}}
+function pname(k){return CORE[k]||OTHER[k]||S.names[k]||k}
+S.names={};
+function key(ch){var k=String(ch||'').trim().toLowerCase();k=ALIAS[k]||k;return k.replace(/[^a-z0-9]/g,'')||'site'}
+
+/* أمثلة وهمية للشكل فقط (مع ?demo=1). المخطط: Unified_Inbox + account + seen_at */
+function demoRows(){var n=Date.now(),h=36e5;function r(i,ch,acc,cv,nm,hd,txt,ago,st,dir,seen,mt){return{received_at:new Date(n-ago*h).toISOString(),channel:ch,account:acc,conversation_id:cv,contact_name:nm,contact_handle:hd,direction:dir||'in',message_type:mt||'text',text:txt,external_message_id:'demo'+i,status:st,seen_at:seen?new Date(n-ago*h+6e4).toISOString():'',assigned_to:'',first_response_min:'',order_id:'',notes:''}}
+return[r(1,'WhatsApp','واتساب سهلي ويب','c1','عميل تجريبي 1','201000000001','عايز اعرف سعر متجر إلكتروني؟',0.3,'new'),r(7,'WhatsApp','واتساب سهلي ويب','c1','عميل تجريبي 1','201000000001','وبكام البورتفوليو؟',0.2,'new'),
+r(2,'Instagram','@sahlyweb','c2','حساب تجريبي 2','ig_demo_2','ينفع موقع بالعربي والإنجليزي؟',1.5,'new'),
+r(3,'YouTube','قناة Sahly Web','c3','مشترك تجريبي','yt_demo_3','فيديو حلو، ممكن تعمل شرح للحجز؟',5,'new',  'in',true,'comment'),
+r(4,'Facebook','صفحة Sahly Web','c4','صفحة تجريبية','fb_demo_4','السلام عليكم، عايز تفاصيل أكتر',9,'replied','in',true),r(9,'Facebook','صفحة Sahly Web','c4','','fb_demo_4','أهلاً بيك، هنكلمك على واتساب.',8.5,'replied','out',true),
+r(5,'TikTok','@sahlyweb','c5','مستخدم تجريبي','tt_demo_5','محتاج موقع لمحلي',20,'new','in',true,'comment'),
+r(6,'Site','الموقع','c6','عميل تجريبي 6','','أنا سجلت طلب من الموقع',30,'archived','in',true),
+r(10,'Upwork','Sahly Web','c7','عميل تجريبي 7','up_demo_7','Hi, can you build a booking site?',2,'new'),
+r(11,'Fiverr','@sahlyweb','c8','عميل تجريبي 8','fv_demo_8','عايز أعرف مدة التسليم',3,'new'),
+r(12,'Khamsat','Sahly Web','c9','عميل تجريبي 9','kh_demo_9','السلام عليكم، عندك خدمة متجر؟',12,'new','in',true),
+r(8,'WhatsApp','واتساب سهلي ويب','c1','','201000000001','أهلاً، الأسعار على الموقع وهنأكد التفاصيل على واتساب.',0.1,'new','out',true)]}
+function adapt(r){if(r.direction==='status')return null;var k=key(r.channel);var hd=String(r.contact_handle||'');if(!CORE[k]&&!OTHER[k])S.names[k]=String(r.channel||k);
+ return{platform:k,account:r.account||'',thread_id:String(r.conversation_id||hd||r.external_message_id),sender:r.contact_name||hd||'مجهول',text:r.text||('['+(r.message_type||'مرفق')+']'),time:r.received_at,status:r.status||'new',direction:r.direction==='out'?'out':'in',contact:hd,seen:r.seen_at||'',ch:r.channel,cid:r.conversation_id,ext:r.external_message_id,mt:r.message_type}}
+function threads(){var m={};S.rows.forEach(function(r){var k=r.platform+'|'+r.thread_id;var t=m[k]||(m[k]={key:k,platform:r.platform,account:r.account,thread_id:r.thread_id,sender:r.sender,msgs:[],status:'archived',last:0,contact:'',unread:0});t.msgs.push(r);var ts=+new Date(r.time);if(ts>=t.last){t.last=ts;t.status=r.status;t.preview=(r.direction==='out'?'أنت: ':'')+r.text;t.lastOut=r.direction==='out'}if(r.direction!=='out'){t.sender=r.sender;if(!r.seen)t.unread++}if(r.contact)t.contact=r.contact;if(r.account)t.account=r.account});
+ return Object.keys(m).map(function(k){m[k].msgs.sort(function(a,b){return new Date(a.time)-new Date(b.time)});return m[k]}).sort(function(a,b){return b.last-a.last})}
+function vis(t){if(S.plat!=='all'&&t.platform!==S.plat)return false;if(S.stat!=='all'&&t.status!==S.stat)return false;if(S.q){var s=(t.sender+' '+t.account+' '+t.msgs.map(function(x){return x.text}).join(' ')).toLowerCase();if(s.indexOf(S.q.toLowerCase())<0)return false}return true}
+function chips(){var all=threads();function cnt(p){return all.filter(function(t){return t.unread&&(p==='all'||t.platform===p)}).reduce(function(a,t){return a+t.unread},0)}
+ var used=Object.keys(OTHER).concat(Object.keys(S.names));
+ var core=[['all','كل الرسائل']].concat(Object.keys(CORE).map(function(k){return[k,CORE[k]]}));
+ var h=core.map(function(p){var c=cnt(p[0]);return'<button type="button" class="chip" data-p="'+p[0]+'" aria-pressed="'+(S.plat===p[0])+'">'+esc(p[1])+(c?'<span class="c">'+c+'</span>':'')+'</button>'}).join('');
+ h+='<select id="more" class="chip sel" aria-label="منصات تانية"><option value="">منصات تانية</option>'+used.map(function(k){var c=cnt(k);return'<option value="'+k+'"'+(S.plat===k?' selected':'')+'>'+esc(pname(k))+(c?' ('+c+')':'')+'</option>'}).join('')+'</select>';
+ $('#plat').innerHTML=h;
+ $('#stat').innerHTML=[['new','محتاج رد'],['replied','اتردّ عليه'],['archived','مؤرشف'],['all','الكل']].map(function(p){return'<button type="button" class="chip" data-s="'+p[0]+'" aria-pressed="'+(S.stat===p[0])+'">'+p[1]+'</button>'}).join('')}
+function render(){chips();var l=threads().filter(vis);
+ $('#list').innerHTML=l.length?l.map(function(t){var tick=(t.status==='replied'||t.lastOut)?'<span class="tick" title="اتردّ عليه">✓✓</span>':'';return'<button type="button" class="th'+(t.unread?' unread':'')+'" data-k="'+esc(t.key)+'" aria-current="'+(S.sel===t.key)+'"><div class="row"><span class="pf'+(t.platform==='whatsapp'?' wa':'')+'">'+esc(pname(t.platform))+'</span><b>'+esc(t.sender)+'</b><small>'+esc(fmt(t.last))+'</small></div>'+(t.account?'<div class="acc">'+esc(t.account)+'</div>':'')+'<div class="row"><div class="pv">'+tick+esc(t.preview||'')+'</div>'+(t.unread?'<span class="dot" aria-label="غير مقروء">'+t.unread+'</span>':'')+'</div></button>'}).join(''):'<div class="empty">مفيش رسائل هنا.</div>';
+ pane()}
+function pane(){var t=threads().filter(function(x){return x.key===S.sel})[0];var p=$('#pane');$('#cols').classList.toggle('open',!!t);
+ if(!t){p.innerHTML='<div class="empty">اختار محادثة من القايمة.</div>';return}
+ var last=t.msgs[t.msgs.length-1];var waLink='';var ph=String(t.contact||'').replace(/\D/g,'').replace(/^0/,'20');if(t.platform==='whatsapp'&&ph)waLink='https://wa.me/'+ph;
+ p.innerHTML='<div class="row"><button type="button" class="btn alt back" id="back">رجوع</button><h2>'+esc(t.sender)+'</h2><span class="pf'+(t.platform==='whatsapp'?' wa':'')+'">'+esc(pname(t.platform))+'</span></div>'+(t.account?'<div class="acc">'+esc(t.account)+'</div>':'')+
+ '<div class="msgs">'+t.msgs.map(function(m){return'<div class="m'+(m.direction==='out'?' out':'')+'">'+(m.mt==='comment'?'<small>تعليق</small>':'')+esc(m.text)+'<small>'+esc(fmt(m.time))+(m.direction==='out'?' ✓✓':'')+'</small></div>'}).join('')+'</div>'+
+ '<textarea id="reply" rows="3" placeholder="اكتب ردك هنا" aria-label="الرد"></textarea>'+
+ '<div class="acts"><button type="button" class="btn alt" id="copy">نسخ الرد</button>'+(waLink?'<a class="btn wa" id="wa" target="_blank" rel="noopener noreferrer" href="'+waLink+'">فتح واتساب بالرد</a>':'')+'<button type="button" class="btn" id="done">تم الرد</button><button type="button" class="btn alt" id="arch">أرشفة</button></div>'+
+ '<p class="msg">"مقروءة" هنا معناها إنك فتحت المحادثة في الصندوق، مش إن العميل قرا ردك. الرد مش بيتخزن في الشيت.</p>'}
+function write(t,fields){var first=t.msgs[0];var o=Object.assign({channel:first.ch,conversation_id:first.cid},fields);if(DEMO)return Promise.resolve();return call('inbox_update',o).then(function(d){if(!d||!d.ok)toast('مش اتحفظ، جرّب تاني')}).catch(function(){toast('مفيش اتصال')})}
+function markSeen(t){var now=new Date().toISOString();var ch=false;t.msgs.forEach(function(m){if(m.direction!=='out'&&!m.seen){m.seen=now;ch=true}});if(ch)write(t,{seen_at:now})}
+function setStatus(t,st){t.msgs.forEach(function(m){m.status=st});render();return write(t,{status:st,assigned_to:'owner'})}
+document.addEventListener('change',function(e){if(e.target.id==='more'){S.plat=e.target.value||'all';render()}});
+document.addEventListener('click',function(e){var c=e.target.closest('button,a');if(!c)return;
+ if(c.dataset.p){S.plat=c.dataset.p;render()}else if(c.dataset.s){S.stat=c.dataset.s;render()}
+ else if(c.dataset.k){S.sel=c.dataset.k;var t0=threads().filter(function(x){return x.key===S.sel})[0];if(t0)markSeen(t0);render()}
+ else if(c.id==='back'){S.sel=null;render()}
+ else{var t=threads().filter(function(x){return x.key===S.sel})[0];if(!t)return;var v=($('#reply')||{}).value||'';
+  if(c.id==='copy'){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('اتنسخ')}).catch(function(){toast('انسخ النص يدوي')})}
+  else if(c.id==='wa'){c.href=c.href.split('?')[0]+'?text='+encodeURIComponent(v)}
+  else if(c.id==='done'){setStatus(t,'replied')}else if(c.id==='arch'){setStatus(t,'archived');S.sel=null;render()}}});
+$('#q').addEventListener('input',function(e){S.q=e.target.value;render()});
+function load(){if(DEMO){S.rows=demoRows().map(adapt).filter(Boolean);if(/open=1/.test(location.search)){var f=threads().filter(function(x){return x.platform==='instagram'})[0];if(f){S.sel=f.key;markSeen(f)}}render();return}
+ call('inbox_list').then(function(d){if(d&&d.ok){S.rows=(d.rows||[]).map(adapt).filter(Boolean);$('#appMsg').textContent='';render()}else{$('#appMsg').className='msg err';$('#appMsg').textContent='الصندوق لسه مش متوصّل بالخادم.'}}).catch(function(){$('#appMsg').className='msg err';$('#appMsg').textContent='مفيش اتصال بالخادم.'})}
+function show(){$('#loginView').hidden=true;$('#app').hidden=false;$('#logout').hidden=DEMO;load()}
+function login(){pass=$('#pass').value||pass;var m=$('#loginMsg');m.className='msg';m.textContent='بنتأكد...';
+ call('inbox_login').then(function(d){if(d.ok){show()}else{m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى 10 دقايق.':'الباسكود غلط.'}}).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم.'})}
+$('#loginBtn').addEventListener('click',login);$('#pass').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+$('#logout').addEventListener('click',function(){location.reload()});
+if(DEMO){$('#demoBar').hidden=false;show()}else{$('#loginView').hidden=false}
+})();
+</script>
+</body>
+</html>
