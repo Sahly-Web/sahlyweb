@@ -40,18 +40,20 @@
   $('#vnext').addEventListener('click', function () { slide(1); });
   $('#vprev').addEventListener('click', function () { slide(-1); });
 
-  /* ---------- كتابة متحركة ---------- */
-  var words = ['موقع', 'متجر إلكتروني', 'سيستم', 'بورتفوليو'], wi = 0, ci = 0, del = false, tEl = $('#typed');
+  /* ---------- تبديل الكلمة (من غير كتابة حرف حرف عشان ما تتقطعش) ---------- */
+  var words = ['موقع', 'متجر إلكتروني', 'سيستم', 'بورتفوليو'], wi = 0, tEl = $('#typed');
+  tEl.textContent = words[0];
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    (function tick() {
-      var w = words[wi];
-      ci += del ? -1 : 1; tEl.textContent = w.slice(0, ci) || '\u200b';
-      var t = del ? 50 : 110;
-      if (!del && ci === w.length) { del = true; t = 1400; }
-      else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; t = 300; }
-      setTimeout(tick, t);
-    })();
+    setInterval(function () { wi = (wi + 1) % words.length; tEl.textContent = words[wi]; }, 2400);
   }
+  /* قايمة الموبايل + زر الشات في الشريط السفلي */
+  var bg = $('#burger'), topEl = $('#top');
+  if (bg) {
+    bg.addEventListener('click', function () { var o = topEl.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
+    document.querySelectorAll('#mainNav a').forEach(function (a) { a.addEventListener('click', function () { topEl.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { topEl.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); } });
+  }
+  var mbChat = $('#mbChat'); if (mbChat) mbChat.addEventListener('click', function () { $('#chatFab').click(); });
 
   /* ---------- ظهور تدريجي + شريط التقدم + الهيدر ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
