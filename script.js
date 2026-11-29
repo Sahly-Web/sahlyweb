@@ -140,32 +140,61 @@
     var fab = $('#chatFab'), box = $('#chatBox'), msgs = $('#chatMsgs'), form = $('#chatForm'), inp = $('#chatIn'), cst = $('#chatSt'), timer = null, seen = -1, last = Date.now();
     var sid = ''; try { sid = localStorage.getItem('sw_chat'); if (!sid || !/^[A-Za-z0-9]{16,40}$/.test(sid)) { sid = ''; var a = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < a.length; i++) sid += 'abcdefghijkmnpqrstuvwxyz23456789'.charAt(a[i] % 32); localStorage.setItem('sw_chat', sid); } } catch (e) { sid = ''; }
     if (!sid) { fab.hidden = true; return; }
-    function draw(list) {
-      if (list.length === seen) return; seen = list.length;
+    /* ---- شات سريع: رسالتك تظهر فورًا + رد تلقائي فوري + فحص أسرع بعد ما تبعت ---- */
+    var serverList = [], pend = [], acks = [], vcount = 0, fastUntil = 0, typingEl = null, tmo = null;
+    var WA_NUM = '01500522825';
+    function autoReply(t) {
+      var s = String(t).toLowerCase();
+      if (/سعر|اسعار|أسعار|بكام|كام|تكلف|تكلفة|price|cost/.test(s)) return 'رد تلقائي: الأسعار المعلنة: بورتفوليو 500 جنيه، متجر إلكتروني 750 جنيه، وسيستم مخصص من 5000 جنيه. السعر لا يشمل الدومين. بنأكد باقي التفاصيل معاك هنا أو على واتساب ' + WA_NUM + '.';
+      return 'رد تلقائي: وصلتنا رسالتك. هنرد عليك هنا. لو حابب تكلمنا مباشرة، واتساب ' + WA_NUM + '.';
+    }
+    function bubble(cls, text) { var p = document.createElement('p'); p.className = 'cb ' + cls; p.textContent = text; return p; }
+    function render() {
       var note = msgs.querySelector('.chat-note');
       msgs.innerHTML = ''; if (note) msgs.appendChild(note);
-      list.forEach(function (m) { var p = document.createElement('p'); p.className = 'cb ' + (m.from === 'owner' ? 'o' : 'v'); p.textContent = m.msg; msgs.appendChild(p); });
+      var vi = 0;
+      serverList.forEach(function (m) {
+        msgs.appendChild(bubble(m.from === 'owner' ? 'o' : 'v', m.msg));
+        if (m.from !== 'owner') { vi++; acks.forEach(function (a) { if (a.k === vi) msgs.appendChild(bubble('o auto', a.msg)); }); }
+      });
+      pend.forEach(function (p) {
+        var b = bubble('v', p.msg); if (p.fail) b.classList.add('fail'); msgs.appendChild(b);
+        if (p.ack) msgs.appendChild(bubble('o auto', p.ack));
+      });
+      if (typingEl) msgs.appendChild(typingEl);
       msgs.scrollTop = msgs.scrollHeight;
     }
-    function poll() {
-      if (box.hidden || document.hidden) return;
-      if (Date.now() - last > 30 * 60 * 1000) { stop(); return; }
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'chat_poll', sid: sid }) }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) draw(d.messages); }).catch(function () {});
+    function draw(list) {
+      var v = list.filter(function (m) { return m.from !== 'owner'; }).length;
+      pend = pend.filter(function (p) { if (!p.fail && v > p.base) { acks.push({ k: p.base + 1, msg: p.ack || autoReply(p.msg) }); return false; } return true; });
+      // الرد التلقائي يتثبت مكانه بعد رسالة الزائر لما تظهر من الخادم
+      if (v !== vcount || list.length !== serverList.length) { serverList = list; vcount = v; render(); }
     }
-    function start() { stop(); poll(); timer = setInterval(poll, 10000); }
-    function stop() { if (timer) clearInterval(timer); timer = null; }
-    msgs.insertAdjacentHTML('beforeend', '');
+    function poll() {
+      if (box.hidden || document.hidden) return Promise.resolve();
+      if (Date.now() - last > 30 * 60 * 1000) { stop(); return Promise.resolve(); }
+      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'chat_poll', sid: sid }) }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) draw(d.messages); }).catch(function () {});
+    }
+    function loop() { tmo = setTimeout(function () { poll().then(function () { if (tmo !== null) loop(); }); }, Date.now() < fastUntil ? 3000 : 10000); }
+    function start() { stop(); poll().then(function () { loop(); }); }
+    function stop() { if (tmo) clearTimeout(tmo); tmo = null; }
     fab.addEventListener('click', function () { box.hidden = !box.hidden; fab.setAttribute('aria-expanded', String(!box.hidden)); if (!box.hidden) { last = Date.now(); start(); setTimeout(function () { inp.focus(); }, 50); } else stop(); });
     $('#chatClose').addEventListener('click', function () { box.hidden = true; fab.setAttribute('aria-expanded', 'false'); stop(); fab.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { box.hidden = true; fab.setAttribute('aria-expanded', 'false'); stop(); fab.focus(); } });
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var t = inp.value.trim(); if (!t) return;
-      $('#chatSend').disabled = true; cst.textContent = '';
+      var item = { msg: t, base: vcount, fail: false, ack: '' }; pend.push(item);
+      inp.value = ''; cst.textContent = ''; last = Date.now(); fastUntil = Date.now() + 3 * 60 * 1000;
+      typingEl = document.createElement('p'); typingEl.className = 'cb o typing'; typingEl.setAttribute('aria-label', 'بنكتب...'); typingEl.innerHTML = '<i></i><i></i><i></i>';
+      render();
+      setTimeout(function () { typingEl = null; item.ack = autoReply(t); render(); }, 700);
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'chat_send', sid: sid, msg: t, name: $('#chatName').value, website: form.website.value }) })
         .then(function (r) { return r.json(); })
-        .then(function (d) { if (d && d.ok) { inp.value = ''; last = Date.now(); seen = -1; poll(); } else cst.textContent = d && d.error === 'rate' ? 'رسائل كتير. جرّب بعد شوية.' : 'مبعتتش. جرّب تاني أو كلمنا على واتساب.'; })
-        .catch(function () { cst.textContent = 'مفيش اتصال. جرّب تاني.'; })
-        .then(function () { $('#chatSend').disabled = false; });
+        .then(function (d) {
+          if (d && d.ok) { start(); }
+          else { item.fail = true; typingEl = null; render(); cst.textContent = d && d.error === 'rate' ? 'رسائل كتير. جرّب بعد شوية.' : 'مبعتتش. جرّب تاني أو كلمنا على واتساب.'; }
+        })
+        .catch(function () { item.fail = true; typingEl = null; render(); cst.textContent = 'مفيش اتصال. جرّب تاني.'; });
     });
   })();
 
