@@ -171,7 +171,7 @@ form{position:relative;overflow:hidden}
 
 @media(min-width:720px){
   .sw{gap:96px;padding-top:32px}
-  .hero{padding:96px 0 72px;max-width:860px}
+  .hero{padding:80px 0 64px}
   .g3,.steps{grid-template-columns:repeat(3,1fr)}
   .vstrip{gap:20px}
   .vid h3{font-size:15px}
@@ -211,3 +211,23 @@ form{position:relative;overflow:hidden}
 .cb.typing i:nth-child(2){animation-delay:.15s}.cb.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.cb.typing i{animation:none}}
+
+/* ترقية: هيرو بموك-أب + كروت بصور + تايبوجرافي */
+.hero{max-width:none;display:grid;gap:32px;align-items:center}
+.hero-t{display:grid;gap:20px;max-width:560px}
+.hero h1{line-height:1.25;max-width:20ch}
+.mock{display:block;border:1px solid #d5e1ee;border-radius:12px;overflow:hidden;background:#fff;text-decoration:none}
+.mock-bar{display:flex;gap:6px;padding:10px 12px;background:#f1f5fa;border-bottom:1px solid #e3ecf5}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#c9d6e4}
+.mock img{display:block;width:100%;height:auto}
+.cimg{display:block;width:100%;height:auto;border:1px solid var(--hair);border-radius:10px;margin-bottom:6px}
+.demo .btn{margin-top:6px;min-height:44px}
+.steps .num{background:var(--blue);color:#fff}
+.sec h2{font-size:24px;line-height:1.35;margin-bottom:4px}
+body{font-size:16px}
+@media(min-width:720px){
+  .hero{grid-template-columns:55fr 45fr;gap:48px}
+  .hero h1{font-size:44px}
+  .sec h2{font-size:28px}
+  body{font-size:17px}
+}
