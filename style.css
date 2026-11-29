@@ -203,3 +203,11 @@ form{position:relative;overflow:hidden}
   .vid h3{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.cb.auto{background:#fff;border:1px dashed #b9cde3;color:#4a6684;font-size:14px}
+.cb.fail{opacity:.6;border:1px solid #c53030}
+.cb.typing{display:inline-flex;gap:4px;align-items:center;background:#fff;border:1px solid #d6e6f6;padding:10px 14px}
+.cb.typing i{width:6px;height:6px;border-radius:50%;background:#8aa4c0;animation:tp 1s infinite}
+.cb.typing i:nth-child(2){animation-delay:.15s}.cb.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.cb.typing i{animation:none}}
