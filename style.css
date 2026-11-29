@@ -194,3 +194,4 @@ html, body { overflow-x: clip; }
   .chat{bottom:68px}
   .foot{padding-bottom:84px}
 }
+.demo { text-decoration: none; color: inherit; } .demo .link { color: var(--blue); font-weight: 700; }
