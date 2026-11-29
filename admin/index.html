@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم سهلي ويب</title>
+<link rel="icon" type="image/png" href="../images/icon.png">
+<meta name="theme-color" content="#0D3B66">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#0D3B66;--blue:#3A86FF;--ice:#E0F0FF;--teal:#00C49F;--hair:#cfe3f7;--ink2:#4a6684}
+*{box-sizing:border-box}body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:var(--navy);background:#f4f9ff;line-height:1.7}
+h1,h2,h3,p{margin:0}.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:12px;flex-wrap:wrap}
+header img{height:36px;display:block}.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:2px solid transparent;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}.btn.sm{min-height:38px;padding:0 12px;font-size:14px}.btn.red{background:#d64545}.btn.out{background:#fff;color:var(--navy);border-color:var(--hair)}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--hair);border-radius:20px;padding:26px;display:grid;gap:14px;text-align:center}
+input[type=password],input[type=text],input[type=url]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--hair);border-radius:12px;color:var(--navy)}
+input:focus{border-color:var(--blue);outline:none}
+main{display:grid;gap:26px;padding:22px 0 60px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px 16px}.stat b{display:block;font-size:30px;line-height:1.2}.stat span{color:var(--ink2);font-size:14px}
+.panel{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:18px;display:grid;gap:12px}
+.chart{display:flex;align-items:flex-end;gap:5px;height:130px;direction:ltr}.bar{flex:1;background:linear-gradient(var(--blue),var(--navy));border-radius:6px 6px 0 0;position:relative;min-height:3px}
+.bar i{position:absolute;top:-20px;inset-inline:0;text-align:center;font-style:normal;font-size:11px;color:var(--ink2)}
+.days{display:flex;gap:5px;direction:ltr;font-size:10px;color:var(--ink2)}.days span{flex:1;text-align:center}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--hair);vertical-align:top}.tbl th{color:var(--ink2);font-weight:600}
+.scroll{overflow-x:auto}
+.vl{display:grid;gap:10px}.v{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid var(--hair);border-radius:14px}
+.v img{width:64px;height:90px;object-fit:cover;border-radius:10px;background:var(--navy)}.v.off{opacity:.55}
+.v .meta{display:grid;gap:6px}.v h3{font-size:14px;line-height:1.5}.tag{font-size:12px;color:var(--ink2)}.acts{display:flex;gap:8px;flex-wrap:wrap}
+.add{display:flex;gap:8px;flex-wrap:wrap}.add input{flex:1;min-width:200px}
+.msg{min-height:1.4em;font-weight:700}.msg.err{color:#c53030}.msg.ok{color:#068a6f}
+.refs{display:flex;gap:8px;flex-wrap:wrap}.refs span{background:var(--ice);border-radius:999px;padding:2px 12px;font-size:14px}
+@media(min-width:720px){.stats{grid-template-columns:repeat(5,1fr)}.v{grid-template-columns:64px 1fr auto}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="loginView" class="login">
+ <div style="background:#0D3B66;border-radius:14px;padding:12px;justify-self:center"><img src="../images/logo.png" alt="سهلي ويب" style="height:36px;display:block"></div>
+ <h1 style="font-size:22px">لوحة تحكم سهلي ويب</h1>
+ <label for="pass" style="font-weight:700">الباسكود</label>
+ <input id="pass" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••">
+ <button class="btn" id="loginBtn" type="button">دخول</button>
+ <p class="msg" id="loginMsg" role="alert"></p>
+</div>
+
+<div id="app" hidden>
+<header><div class="wrap"><img src="../images/logo.png" alt="سهلي ويب"><div class="hbtns"><a class="btn ghost sm" href="../" target="_blank" rel="noopener">فتح الموقع</a><a class="btn ghost sm" id="sheetLink" href="#" target="_blank" rel="noopener">فتح الشيت</a><button class="btn ghost sm" id="refresh" type="button">تحديث</button><button class="btn ghost sm" id="logout" type="button">خروج</button></div></div></header>
+<main class="wrap">
+ <section aria-label="الزيارات"><div class="stats" id="stats"></div></section>
+ <section class="panel"><h2>الزيارات آخر 14 يوم</h2><div class="chart" id="chart"></div><div class="days" id="days"></div><h3 style="font-size:15px">أكتر المصادر</h3><div class="refs" id="refs"></div>
+  <p class="tag">زياراتك انت من الجهاز اللي دخلت منه هنا مش بتتسجل.</p></section>
+ <section class="panel"><h2>آخر الطلبات <span class="tag" id="ocount"></span></h2><div class="scroll"><table class="tbl"><thead><tr><th>الوقت</th><th>الاسم</th><th>الموبايل</th><th>المطلوب</th><th>التفاصيل</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+ <section class="panel"><h2>الفيديوهات في الموقع</h2><p class="tag">الفيديوهات بتتسحب تلقائي من قناتك (الأحدث أولاً). تقدر تخفي أي فيديو أو تضيف فيديو بالرابط.</p>
+  <div class="add"><input id="vurl" type="url" dir="ltr" placeholder="رابط فيديو يوتيوب"><button class="btn" id="vadd" type="button">إضافة فيديو</button></div><p class="msg" id="vmsg" role="status"></p><div class="vl" id="vlist"></div></section>
+</main>
+</div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycby2yoRs_vKL4BVb-CLpWY-BtDqwsPdtj-Ab3MLwWtlg_V1hoM_DLvChvHgkKGn65iX1dQ/exec';
+var $=function(s){return document.querySelector(s)};
+var pass=sessionStorage.getItem('sw_pass')||'';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function call(action,extra){var b=Object.assign({action:action,passcode:pass},extra||{});
+ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function login(){
+ pass=$('#pass').value||pass; var m=$('#loginMsg'); m.className='msg'; m.textContent='بنتأكد...';
+ call('admin_login').then(function(d){
+  if(d.ok){sessionStorage.setItem('sw_pass',pass);try{localStorage.setItem('sw_owner','1')}catch(e){}$('#loginView').hidden=true;$('#app').hidden=false;load()}
+  else{sessionStorage.removeItem('sw_pass');m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى 10 دقايق وجرّب تاني.':'الباسكود غلط.'}
+ }).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم. جرّب تاني.'});
+}
+function load(){
+ call('admin_stats').then(function(d){ if(!d.ok){return logout()}
+  var v=d.visits; $('#sheetLink').href=d.sheet;
+  $('#stats').innerHTML=[['النهارده',v.today],['آخر 7 أيام',v.week],['آخر 30 يوم',v.month],['زوار مختلفين',v.unique],['كل الزيارات',v.total]].map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');
+  var mx=Math.max.apply(null,v.days.map(function(x){return x.n}).concat([1]));
+  $('#chart').innerHTML=v.days.map(function(x){return '<div class="bar" style="height:'+Math.max(3,x.n/mx*100)+'%"><i>'+x.n+'</i></div>'}).join('');
+  $('#days').innerHTML=v.days.map(function(x){return '<span>'+x.day.slice(8)+'</span>'}).join('');
+  $('#refs').innerHTML=v.refs.length?v.refs.map(function(r){return '<span>'+esc(r.ref)+' · '+r.n+'</span>'}).join(''):'<span>لسه مفيش زيارات</span>';
+  $('#ocount').textContent='(الإجمالي: '+d.orders.total+')';
+  $('#orders').innerHTML=d.orders.recent.length?d.orders.recent.map(function(o){var ph=String(o.phone).replace(/^'/,''),dg=ph.replace(/\D/g,'').replace(/^0/,'20');
+   return '<tr><td>'+esc(o.time)+'</td><td>'+esc(o.name)+'</td><td dir="ltr"><a href="https://wa.me/'+dg+'" target="_blank" rel="noopener">'+esc(ph)+'</a></td><td>'+esc(o.service)+'</td><td>'+esc(o.brief)+'</td></tr>'}).join(''):'<tr><td colspan="5">لسه مفيش طلبات</td></tr>';
+ }).catch(function(){});
+ loadVideos();
+}
+function loadVideos(){
+ call('admin_videos').then(function(d){ if(!d.ok)return;
+  $('#vlist').innerHTML=d.videos.map(function(v){
+   return '<div class="v'+(v.hidden?' off':'')+'"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="" loading="lazy"><div class="meta"><h3>'+esc(v.title)+'</h3><span class="tag">'+esc(v.published)+' · '+(v.source==='manual'?'مضاف يدوي':'من القناة')+' · '+(v.hidden?'مخفي':'ظاهر في الموقع')+'</span></div><div class="acts"><button class="btn sm '+(v.hidden?'':'out')+'" data-act="hide" data-id="'+esc(v.id)+'" data-h="'+(v.hidden?'0':'1')+'" type="button">'+(v.hidden?'إظهار':'إخفاء')+'</button>'+(v.source==='manual'?'<button class="btn sm red" data-act="rm" data-id="'+esc(v.id)+'" type="button">حذف</button>':'')+'</div></div>'}).join('');
+ });
+}
+$('#vlist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.disabled=true;
+ var p=b.dataset.act==='rm'?call('admin_remove',{id:b.dataset.id}):call('admin_hide',{id:b.dataset.id,hidden:b.dataset.h==='1'});
+ p.then(function(){loadVideos()})});
+$('#vadd').addEventListener('click',function(){var u=$('#vurl').value.trim(),m=$('#vmsg');if(!u)return;m.className='msg';m.textContent='بنضيف...';
+ call('admin_add',{url:u}).then(function(d){if(d.ok){m.className='msg ok';m.textContent='اتضاف الفيديو.';$('#vurl').value='';loadVideos()}else{m.className='msg err';m.textContent=d.error==='notfound'?'الفيديو مش موجود أو خاص.':'الرابط مش صحيح.'}})});
+function logout(){sessionStorage.removeItem('sw_pass');pass='';$('#app').hidden=true;$('#loginView').hidden=false;$('#pass').value='';$('#loginMsg').textContent=''}
+$('#loginBtn').addEventListener('click',login);$('#pass').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+$('#logout').addEventListener('click',logout);$('#refresh').addEventListener('click',load);
+if(pass){login()}
+})();
+</script>
+</body>
+</html>
