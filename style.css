@@ -276,7 +276,7 @@ a{color:var(--navy)}
 
 /* ===== مقارنة السعر + شريط الثقة (مواصفة نور، 1 ديسمبر) ===== */
 .price-compare{font-size:14px;line-height:1.9;color:rgba(13,59,102,.78);max-width:60ch;margin:18px auto 0;text-align:center}
-.price-compare-note{font-size:12px;line-height:1.9;color:rgba(13,59,102,.55);max-width:60ch;margin:6px auto 0;text-align:center}
+.price-compare-note{font-size:12px;line-height:1.9;color:rgba(13,59,102,.72);max-width:60ch;margin:6px auto 0;text-align:center}
 .price-compare .pnum{display:inline;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .trust-row{list-style:none;padding:0;margin:0;max-width:60ch;font-size:12.5px;line-height:1.9;color:rgba(13,59,102,.75);text-align:center}
 .trust-row li{display:inline}
