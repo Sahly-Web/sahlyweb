@@ -265,3 +265,11 @@ a{color:var(--navy)}
 .social a{color:#fff}
 .social a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--blue)}
 @media(max-width:719px){.sec.alt{padding-block:28px;margin-block:-28px}.foot{padding-bottom:104px}}
+
+/* ===== لمسات صغيرة (مراجعة UI) ===== */
+.sec h2::before{background:var(--blue)}
+.scope{max-width:none;width:100%}
+.vid h3{font-size:15px}
+.play{font-size:0;padding-inline-start:0}
+.play::before{content:"";display:block;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-inline-start:3px}
+@media(max-width:719px){.vid h3{font-size:15px}.mbar .mb-chat{width:auto;min-width:64px;padding:0 14px;font-size:16px}}
