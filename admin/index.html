@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- v20261130i -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -93,7 +94,7 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
  <div style="background:#0D3B66;border-radius:14px;padding:12px;justify-self:center"><img src="../images/logo.png" alt="سهلي ويب" style="height:36px;display:block"></div>
  <h1 style="font-size:22px">لوحة تحكم سهلي ويب</h1>
  <label for="pass" style="font-weight:700">الباسكود</label>
- <input id="pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="256" dir="ltr" placeholder="••••••••">
+ <input id="pass" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="256" dir="ltr" placeholder="••••••••">
  <button class="btn" id="loginBtn" type="button">دخول</button>
  <p class="msg" id="loginMsg" role="alert"></p>
 </div>
@@ -193,7 +194,7 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
 (function(){
 var API='https://script.google.com/macros/s/AKfycby2yoRs_vKL4BVb-CLpWY-BtDqwsPdtj-Ab3MLwWtlg_V1hoM_DLvChvHgkKGn65iX1dQ/exec';
 var $=function(s){return document.querySelector(s)};
-var pass=sessionStorage.getItem('sw_pass')||'';
+var pass='';
 var S={orders:[],today:'',filter:'all',q:'',month:null,sel:null,cur:null,calOK:false};
 var ST={NEW:'جديد',PROG:'جاري التنفيذ',DONE:'تم التسليم',CANC:'ملغي'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -211,9 +212,9 @@ function money(n){return Number(n||0).toLocaleString('en-US')}
 
 /* ---------- login ---------- */
 function login(){
- pass=($('#pass').value||sessionStorage.getItem('sw_pass')||''); var m=$('#loginMsg'); m.className='msg'; m.textContent='بنتأكد...';
+ pass=$('#pass').value; var m=$('#loginMsg'); m.className='msg'; m.textContent='بنتأكد...';
  call('admin_login').then(function(d){
-  if(d.ok){sessionStorage.setItem('sw_pass',pass);try{localStorage.setItem('sw_owner','1')}catch(e){}$('#loginView').hidden=true;$('#app').hidden=false;loadAll()}
+  if(d.ok){try{localStorage.setItem('sw_owner','1')}catch(e){}$('#loginView').hidden=true;$('#app').hidden=false;loadAll()}
   else{sessionStorage.removeItem('sw_pass');m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى حوالي دقيقة وجرّب تاني.':'الباسكود غلط.'+(d&&d.error&&/^[a-z_ -]{2,40}$/i.test(String(d.error))?' ('+d.error+')':'')}
  }).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم. جرّب تاني.'});
 }
