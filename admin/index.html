@@ -93,7 +93,7 @@ dialog::backdrop{background:rgba(13,59,102,.55)}
  <div style="background:#0D3B66;border-radius:14px;padding:12px;justify-self:center"><img src="../images/logo.png" alt="سهلي ويب" style="height:36px;display:block"></div>
  <h1 style="font-size:22px">لوحة تحكم سهلي ويب</h1>
  <label for="pass" style="font-weight:700">الباسكود</label>
- <input id="pass" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••">
+ <input id="pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="256" dir="ltr" placeholder="••••••••">
  <button class="btn" id="loginBtn" type="button">دخول</button>
  <p class="msg" id="loginMsg" role="alert"></p>
 </div>
@@ -214,7 +214,7 @@ function login(){
  pass=$('#pass').value||pass; var m=$('#loginMsg'); m.className='msg'; m.textContent='بنتأكد...';
  call('admin_login').then(function(d){
   if(d.ok){sessionStorage.setItem('sw_pass',pass);try{localStorage.setItem('sw_owner','1')}catch(e){}$('#loginView').hidden=true;$('#app').hidden=false;loadAll()}
-  else{sessionStorage.removeItem('sw_pass');m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى 10 دقايق وجرّب تاني.':'الباسكود غلط.'}
+  else{sessionStorage.removeItem('sw_pass');m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى حوالي دقيقة وجرّب تاني.':'الباسكود غلط.'}
  }).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم. جرّب تاني.'});
 }
 function logout(){sessionStorage.removeItem('sw_pass');pass='';$('#app').hidden=true;$('#loginView').hidden=false;$('#pass').value='';$('#loginMsg').textContent=''}
