@@ -22,8 +22,8 @@ a{color:var(--blue)}
 /* الهيدر */
 .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--hair)}
 .topin{display:flex;align-items:center;gap:16px;padding-block:8px;position:relative}
-.brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:24px;font-weight:700;color:var(--blue);line-height:1;margin-inline-end:auto}
-.brand b{color:var(--navy);font-weight:700;margin-inline-start:6px}
+.brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-inline-end:auto}
+.brand img{display:block;height:36px;width:auto}
 .nav{display:flex;gap:2px;align-items:center}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--navy);text-decoration:none;border-radius:10px;font-size:15px}
 .nav a:hover{background:var(--ice)}
@@ -183,7 +183,7 @@ form{position:relative;overflow:hidden}
   .hero{padding:40px 0 32px;gap:16px}
   .lead{max-width:34ch}
   .topin{gap:8px}
-  .brand{font-size:22px}
+  .brand img{height:30px}
   .nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 12px 12px;background:#fff;border-bottom:1px solid var(--hair)}
   .top.open .nav{display:flex}
   .nav a{min-height:48px;font-size:16px}
@@ -261,6 +261,7 @@ a{color:var(--navy)}
 .sw{overflow-x:visible}
 .foot{background:var(--navy);color:#fff;border-top:0;padding:40px 0 40px;margin-top:40px;text-align:center;justify-items:stretch}
 .footin{display:grid;gap:10px;justify-items:center}
+.foot-logo{display:block;height:38px;width:auto;margin-bottom:2px}
 .foot p,.foot bdi{color:#fff}
 .social a{color:#fff}
 .social a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--blue)}
