@@ -70,7 +70,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
 <main id="loginView" class="login" hidden>
  <h2 style="margin:0">دخول</h2>
  <p style="margin:0;color:var(--ink2)">الصندوق محمي. اكتب الباسكود بتاع لوحة الإدارة.</p>
- <input id="pass" type="password" placeholder="الباسكود" autocomplete="current-password" aria-label="الباسكود">
+ <input id="pass" type="password" placeholder="الباسكود" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="256" dir="ltr" aria-label="الباسكود">
  <button class="btn" id="loginBtn" type="button">دخول</button>
  <p class="msg" id="loginMsg" role="status"></p>
 </main>
@@ -177,8 +177,8 @@ function load(more){if(DEMO){S.rows=demoRows().filter(Boolean).map(adapt).filter
  var off=more?S.off:0;
  call('inbox_list',{limit:100,offset:off}).then(function(d){if(d&&d.ok){var rows=(d.rows||[]).map(adapt).filter(Boolean);S.rows=more?S.rows.concat(rows):rows;S.off=off+(d.rows||[]).length;S.more=(d.rows||[]).length>=100;$('#appMsg').textContent='';render()}else{$('#appMsg').className='msg err';$('#appMsg').textContent='الصندوق لسه مش متوصّل بالخادم.'}}).catch(function(){$('#appMsg').className='msg err';$('#appMsg').textContent='مفيش اتصال بالخادم.'})}
 function show(){$('#loginView').hidden=true;$('#app').hidden=false;$('#logout').hidden=DEMO;load()}
-function login(){pass=$('#pass').value||pass;var m=$('#loginMsg');m.className='msg';m.textContent='بنتأكد...';
- call('inbox_login').then(function(d){if(d.ok){show()}else{m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى دقيقة وجرّب تاني.':'الباسكود غلط.'}}).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم.'})}
+function login(){pass=$('#pass').value;var m=$('#loginMsg');m.className='msg';m.textContent='بنتأكد...';
+ call('inbox_login').then(function(d){if(d.ok){show()}else{m.className='msg err';m.textContent=d.error==='locked'?'محاولات كتير غلط. استنى حوالي دقيقة وجرّب تاني.':'الباسكود غلط.'+(d&&d.error&&/^[a-z_ -]{2,40}$/i.test(String(d.error))?' ('+d.error+')':'')}}).catch(function(){m.className='msg err';m.textContent='مفيش اتصال بالخادم.'})}
 $('#loginBtn').addEventListener('click',login);$('#pass').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
 $('#logout').addEventListener('click',function(){location.reload()});
 if(DEMO){$('#demoBar').hidden=false;show()}else{$('#loginView').hidden=false}
