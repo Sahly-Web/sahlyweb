@@ -282,5 +282,5 @@ a{color:var(--navy)}
 .trust-row{list-style:none;padding:0;margin:0;max-width:60ch;font-size:12.5px;line-height:1.9;color:rgba(13,59,102,.75);text-align:center}
 .trust-row li{display:inline}
 .trust-row li:not(:last-child)::after{content:"\00a0•";color:#9db4cc;margin:0 2px 0 6px}
-.cimg-ph{aspect-ratio:16/10;background:#F4F8FC;display:grid;place-items:center;text-align:center;padding:10px;color:var(--navy);font-weight:700;font-size:14px;line-height:1.6}
+.cimg-ph{aspect-ratio:auto;background:#F4F8FC;display:grid;place-items:center;text-align:center;padding:11px 14px;color:var(--navy);font-weight:700;font-size:13px;line-height:1.5}
 @media(max-width:480px){.trust-row{max-width:100%;font-size:12px;line-height:1.7}.price-compare{font-size:14px}}
