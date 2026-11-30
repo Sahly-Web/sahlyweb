@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 
 Sitemap: https://sahly-web.github.io/sahlyweb/sitemap.xml
