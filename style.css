@@ -255,7 +255,7 @@ a{color:var(--navy)}
 .play{background:var(--blue)}
 .thumb:hover .play{background:var(--blue-dk)}
 .btn{font-size:17px}
-.sec h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00C49F;margin-inline-end:10px;vertical-align:middle}
+.sec h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-inline-end:10px;vertical-align:middle}
 .cta{background:var(--ice)}
 .sec.alt{background:var(--ice2);padding-block:40px;margin-block:-40px;box-shadow:0 0 0 100vmax var(--ice2);clip-path:inset(0 -100vmax)}
 .sw{overflow-x:visible}
@@ -273,3 +273,13 @@ a{color:var(--navy)}
 .play{font-size:0;padding-inline-start:0}
 .play::before{content:"";display:block;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-inline-start:3px}
 @media(max-width:719px){.vid h3{font-size:15px}.mbar .mb-chat{width:auto;min-width:64px;padding:0 14px;font-size:16px}}
+
+/* ===== مقارنة السعر + شريط الثقة (مواصفة نور، 1 ديسمبر) ===== */
+.price-compare{font-size:14px;line-height:1.9;color:rgba(13,59,102,.78);max-width:60ch;margin:18px auto 0;text-align:center}
+.price-compare-note{font-size:12px;line-height:1.9;color:rgba(13,59,102,.55);max-width:60ch;margin:6px auto 0;text-align:center}
+.price-compare .pnum{display:inline;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.trust-row{list-style:none;padding:0;margin:0;max-width:60ch;font-size:12.5px;line-height:1.9;color:rgba(13,59,102,.75);text-align:center}
+.trust-row li{display:inline}
+.trust-row li:not(:last-child)::after{content:"\00a0•";color:#9db4cc;margin:0 2px 0 6px}
+.cimg-ph{aspect-ratio:16/10;background:#F4F8FC;display:grid;place-items:center;text-align:center;padding:10px;color:var(--navy);font-weight:700;font-size:14px;line-height:1.6}
+@media(max-width:480px){.trust-row{max-width:100%;font-size:12px;line-height:1.7}.price-compare{font-size:14px}}
