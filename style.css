@@ -14,6 +14,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:hidden}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;transition:top .2s ease}
+.skip:focus-visible{top:12px}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);line-height:1.8;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:700;color:var(--navy)}
@@ -45,13 +47,14 @@ a{color:var(--blue)}
 .lead{font-size:18px;color:var(--ink2);max-width:36em}
 .sw{display:grid;gap:80px;grid-template-columns:minmax(0,1fr);max-width:1040px;margin:0 auto;padding:24px 20px 40px;overflow-x:clip}
 .sec{display:grid;gap:20px;min-width:0;scroll-margin-top:76px}
-.sec h2{font-size:clamp(22px,4.5vw,30px);line-height:1.4}
+.sec h2{font-size:clamp(22px,4.5vw,30px);line-height:1.4;text-wrap:balance}
 .sub,.more,.fine{color:var(--ink2)}
 .sec>p{max-width:60ch}
 .grid{display:grid;gap:16px;grid-template-columns:1fr}
 .card{display:grid;gap:8px;align-content:start;padding:22px;border:1px solid var(--hair);border-radius:16px;background:#fff;list-style:none}
 .card h3{font-size:18px;line-height:1.5}
 .card p{color:var(--ink2)}
+.price bdi{font-variant-numeric:tabular-nums}
 .link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .demo{text-decoration:none;color:inherit}
 .demo:hover{border-color:var(--blue-line)}
@@ -112,7 +115,8 @@ form{position:relative;overflow:hidden}
 .cta .actions{justify-content:center}
 .foot{display:grid;gap:8px;justify-items:center;color:var(--ink2);font-size:14px;border-top:1px solid var(--hair);padding-top:24px;text-align:center}
 .social{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;list-style:none;margin:0;padding:0}
-.social a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:10px;color:var(--navy);font-weight:600;text-decoration:none}
+.social a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding-inline:12px;color:var(--navy);font-weight:600;text-decoration:none}
+.social svg{width:20px;height:20px;flex:none}
 .social a:hover{color:var(--blue);text-decoration:underline}
 .foot bdi{color:var(--ink2);white-space:nowrap;display:inline-block}
 .wa-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;border:1px solid rgba(0,0,0,.08)}
@@ -231,8 +235,9 @@ a{color:var(--navy)}
 .foot-logo{display:block;height:38px;width:auto;margin-bottom:2px}
 .foot p,.foot bdi{color:#fff}
 .social a{color:#fff}
-.social a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--blue)}
+.social a:hover{color:var(--blue)}
 @media(max-width:719px){.sec.alt{padding-block:28px;margin-block:-28px}.foot{padding-bottom:104px}}
+@media(max-width:640px){.social .sn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .sec h2::before{background:var(--teal)}
 .scope{max-width:none;width:100%}
 .vid h3{font-size:15px}
@@ -243,8 +248,6 @@ a{color:var(--navy)}
 .price-compare-note{font-size:12px;line-height:1.9;color:rgba(13,59,102,.72);max-width:60ch;margin:6px auto 0;text-align:center}
 .price-compare .pnum{display:inline;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .price-compare .nw{white-space:nowrap}
-.trust-row{list-style:none;padding:0;margin:0;max-width:60ch;font-size:12.5px;line-height:1.9;color:rgba(13,59,102,.75);text-align:center}
-.trust-row li{display:inline}
-.trust-row li:not(:last-child)::after{content:"\00a0•";color:#9db4cc;margin:0 2px 0 6px}
+.trust-row{list-style:none;padding:0;margin:0;max-width:60ch;font-size:12.5px;line-height:1.9;color:rgba(13,59,102,.75);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px}
 .cimg-ph{aspect-ratio:auto;background:#F4F8FC;display:grid;place-items:center;text-align:center;padding:11px 14px;color:var(--navy);font-weight:700;font-size:13px;line-height:1.5}
 @media(max-width:480px){.trust-row{max-width:100%;font-size:12px;line-height:1.7}.price-compare{font-size:14px}}
