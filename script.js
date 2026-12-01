@@ -208,3 +208,59 @@
     }
   } catch (e) {}
 })();
+
+/* ---------- الحركة والتفاعل (مع احترام تقليل الحركة) ---------- */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* زر للأعلى */
+  var totop = document.getElementById('totop');
+  if (totop) {
+    var onScrollTop = function () { totop.classList.toggle('show', window.scrollY > 600); };
+    window.addEventListener('scroll', onScrollTop, { passive: true }); onScrollTop();
+    totop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+  }
+
+  /* ظل الترويسة عند التمرير */
+  var topEl2 = document.getElementById('top');
+  if (topEl2) {
+    var onScrollHdr = function () { topEl2.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScrollHdr, { passive: true }); onScrollHdr();
+  }
+
+  /* الظهور عند التمرير + عدّادات الأرقام الحقيقية */
+  var rv = document.querySelectorAll('.rv');
+  var nums = document.querySelectorAll('[data-n]');
+  if (reduced || !('IntersectionObserver' in window)) {
+    rv.forEach(function (el) { el.classList.add('in'); });
+    nums.forEach(function (el) { el.textContent = el.getAttribute('data-n'); });
+    return;
+  }
+  function countUp(el) {
+    var target = parseInt(el.getAttribute('data-n'), 10);
+    if (!isFinite(target)) return;
+    var t0 = null, dur = 1400;
+    function tick(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var seen = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      io.unobserve(el);
+      el.classList.add('in');
+      el.querySelectorAll('[data-n]').forEach(function (n) { if (!seen || !seen.has(n)) { if (seen) seen.add(n); countUp(n); } });
+      if (el.hasAttribute('data-n') && (!seen || !seen.has(el))) { if (seen) seen.add(el); countUp(el); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  rv.forEach(function (el) { io.observe(el); });
+  /* لو عنصر فيه عداد ومش متعلم .rv */
+  nums.forEach(function (el) { var p = el.closest('.rv'); if (!p) io.observe(el); });
+})();
