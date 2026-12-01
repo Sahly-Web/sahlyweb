@@ -1,8 +1,8 @@
-/* موقع هادي: أبيض، أزرق واحد للأزرار، من غير حركة ولا ظلال */
+
 :root{
   --navy:#0D3B66;
   --blue:#3A86FF;
-  --blue-line:#3A86FF; /* حدود ونقاط وعناوين كبيرة بس */
+  --blue-line:#3A86FF; 
   --ice:#E0F0FF;
   --ink:#0D3B66;
   --ink2:#4a6684;
@@ -18,8 +18,6 @@ h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:700;color:var(--navy)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 a{color:var(--blue)}
-
-/* الهيدر */
 .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--hair)}
 .topin{display:flex;align-items:center;gap:16px;padding-block:8px;position:relative}
 .brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-inline-end:auto}
@@ -30,8 +28,6 @@ a{color:var(--blue)}
 .nav .navcta{background:var(--blue);color:#fff;font-weight:700;margin-inline-start:8px}
 .nav .navcta:hover{background:#2560c8}
 .hcta,.burger,.mbar{display:none}
-
-/* الأزرار */
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:2px solid transparent}
 .primary{background:var(--blue);color:#fff}
@@ -42,14 +38,10 @@ a{color:var(--blue)}
 .wa:hover{background:#2F6FDB}
 .textlink{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
 .btn:focus-visible,.thumb:focus-visible,.textlink:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.choice input:focus-visible+span{outline:3px solid var(--blue-line);outline-offset:2px}
-
-/* الهيرو */
 .hero{display:grid;gap:20px;padding:72px 0 56px;max-width:660px}
 .eyebrow{color:var(--blue);font-size:15px;font-weight:700}
 .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.4;text-wrap:balance}
 .lead{font-size:18px;color:var(--ink2);max-width:36em}
-
-/* السكاشن */
 .sw{display:grid;gap:80px;grid-template-columns:minmax(0,1fr);max-width:1040px;margin:0 auto;padding:24px 20px 40px;overflow-x:clip}
 .sec{display:grid;gap:20px;min-width:0;scroll-margin-top:76px}
 .sec h2{font-size:clamp(22px,4.5vw,30px);line-height:1.4}
@@ -67,8 +59,6 @@ a{color:var(--blue)}
 .allwork summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .allwork summary::-webkit-details-marker{display:none}
 .allwork[open] summary{margin-bottom:16px}
-
-/* الأسعار */
 .pkg .btn{margin-top:8px}
 .pkg.hl{border:2px solid var(--blue-line)}
 .price{font-size:30px;font-weight:700;color:var(--navy)!important}
@@ -81,12 +71,8 @@ a{color:var(--blue)}
 .scope dt{font-weight:700;color:var(--navy)}
 .scope dd{margin:0;color:var(--ink2)}
 .fine{font-size:14px}
-
-/* طريقة الشغل */
 .steps{display:grid;gap:16px;padding:0;margin:0;grid-template-columns:1fr}
 .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ice);color:var(--navy);font-weight:700}
-
-/* الفيديوهات: 3 بس */
 .vstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .vid{display:grid;gap:8px;align-content:start;min-width:0}
 .vid h3{font-size:14px;line-height:1.6;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -95,14 +81,10 @@ a{color:var(--blue)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:16px;padding-inline-start:3px}
 .thumb:hover .play{background:#2560c8}
-
-/* الأسئلة */
 .faq{display:grid;gap:10px;max-width:760px}
 .faq details{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:4px 16px}
 .faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
 .faq p{padding:0 0 14px;margin:0;color:var(--ink2)}
-
-/* النموذج (المنطق ما اتغيرش) */
 .form{gap:16px;background:#fff}
 .field{display:grid;gap:6px;border:0;padding:0;margin:0;min-width:0}
 .field label,.field legend{font-weight:700;color:var(--navy);padding:0}
@@ -125,25 +107,17 @@ form{position:relative;overflow:hidden}
 .status{min-height:1.5em;font-weight:700;text-align:center}
 .status.ok{color:#0D3B66}
 .status.err{color:#c53030}
-
-/* باند الدعوة */
 .cta{padding:40px 20px;border-radius:16px;background:var(--ice);text-align:center;justify-items:center}
 .cta .actions{justify-content:center}
-
-/* الفوتر */
 .foot{display:grid;gap:8px;justify-items:center;color:var(--ink2);font-size:14px;border-top:1px solid var(--hair);padding-top:24px;text-align:center}
 .social{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;list-style:none;margin:0;padding:0}
 .social a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:10px;color:var(--navy);font-weight:600;text-decoration:none}
 .social a:hover{color:var(--blue);text-decoration:underline}
 .foot bdi{color:var(--ink2);white-space:nowrap;display:inline-block}
-
-/* عائم واحد على الديسكتوب */
 .wa-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;border:1px solid rgba(0,0,0,.08)}
 .chat-fab{display:none!important}
 .totop{display:none!important}
 .progress,.orb{display:none}
-
-/* نافذة الفيديو */
 .modal{width:min(94vw,460px);max-height:96vh;padding:0;border:0;border-radius:16px;background:var(--navy);color:#fff;overflow-y:auto}
 .modal::backdrop{background:rgba(13,59,102,.8)}
 .modal-body{display:grid;gap:10px;padding:14px}
@@ -154,8 +128,6 @@ form{position:relative;overflow:hidden}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mnote{font-size:14px;color:rgba(255,255,255,.85);text-align:center}
 .mnote a{color:#fff;text-decoration:underline}
-
-/* الشات */
 .chat{position:fixed;inset-inline-start:16px;bottom:84px;z-index:60;width:min(360px,calc(100vw - 32px));max-height:min(70vh,520px);background:#fff;color:#0D3B66;border:1px solid var(--hair);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
 .chat[hidden]{display:none}
 .chat-h{background:#0D3B66;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
@@ -168,7 +140,6 @@ form{position:relative;overflow:hidden}
 .chat-f input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid #b9cde3;border-radius:12px;min-height:44px;color:#0D3B66}
 .chat-r{display:flex;gap:6px}.chat-r input{flex:1}.chat-r .btn{min-height:44px;padding:0 16px}
 .chat-s{margin:0;min-height:1.2em;font-size:14px;color:#c53030}
-
 @media(min-width:720px){
   .sw{gap:96px;padding-top:32px}
   .hero{padding:80px 0 64px}
@@ -203,7 +174,6 @@ form{position:relative;overflow:hidden}
   .vid h3{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
 .cb.auto{background:#fff;border:1px dashed #b9cde3;color:#4a6684;font-size:14px}
 .cb.fail{opacity:.6;border:1px solid #c53030}
 .cb.typing{display:inline-flex;gap:4px;align-items:center;background:#fff;border:1px solid #d6e6f6;padding:10px 14px}
@@ -211,8 +181,6 @@ form{position:relative;overflow:hidden}
 .cb.typing i:nth-child(2){animation-delay:.15s}.cb.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.cb.typing i{animation:none}}
-
-/* ترقية: هيرو بموك-أب + كروت بصور + تايبوجرافي */
 .hero{max-width:none;display:grid;gap:32px;align-items:center}
 .hero-t{display:grid;gap:20px;max-width:560px}
 .hero h1{line-height:1.25;max-width:20ch}
@@ -231,8 +199,6 @@ body{font-size:16px}
   .sec h2{font-size:28px}
   body{font-size:17px}
 }
-
-/* ===== لوحة 60-30-10: أبيض/آيس 60، كحلي 30، أزرق 10 للأزرار بس، تيل لمسات صغيرة، أخضر صفر ===== */
 :root{--hair:#D7E3F4;--ice2:#F5FAFF;--blue-dk:#2F6FDB}
 a{color:var(--navy)}
 .primary,.wa{background:var(--blue);color:#fff}
@@ -266,16 +232,12 @@ a{color:var(--navy)}
 .social a{color:#fff}
 .social a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--blue)}
 @media(max-width:719px){.sec.alt{padding-block:28px;margin-block:-28px}.foot{padding-bottom:104px}}
-
-/* ===== لمسات صغيرة (مراجعة UI) ===== */
 .sec h2::before{background:var(--blue)}
 .scope{max-width:none;width:100%}
 .vid h3{font-size:15px}
 .play{font-size:0;padding-inline-start:0}
 .play::before{content:"";display:block;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-inline-start:3px}
 @media(max-width:719px){.vid h3{font-size:15px}.mbar .mb-chat{width:auto;min-width:64px;padding:0 14px;font-size:16px}}
-
-/* ===== مقارنة السعر + شريط الثقة (مواصفة نور، 1 ديسمبر) ===== */
 .price-compare{font-size:14px;line-height:1.9;color:rgba(13,59,102,.78);max-width:60ch;margin:18px auto 0;text-align:center}
 .price-compare-note{font-size:12px;line-height:1.9;color:rgba(13,59,102,.72);max-width:60ch;margin:6px auto 0;text-align:center}
 .price-compare .pnum{display:inline;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
