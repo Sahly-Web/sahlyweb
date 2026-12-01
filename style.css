@@ -2,7 +2,8 @@
 :root{
   --navy:#0D3B66;
   --blue:#3A86FF;
-  --blue-line:#3A86FF; 
+  --blue-line:#3A86FF;
+  --teal:#00C49F;
   --ice:#E0F0FF;
   --ink:#0D3B66;
   --ink2:#4a6684;
@@ -232,7 +233,7 @@ a{color:var(--navy)}
 .social a{color:#fff}
 .social a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--blue)}
 @media(max-width:719px){.sec.alt{padding-block:28px;margin-block:-28px}.foot{padding-bottom:104px}}
-.sec h2::before{background:var(--blue)}
+.sec h2::before{background:var(--teal)}
 .scope{max-width:none;width:100%}
 .vid h3{font-size:15px}
 .play{font-size:0;padding-inline-start:0}
