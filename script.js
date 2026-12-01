@@ -120,7 +120,7 @@
         return;
       }
       gc('order_failed', 'Order send failed (saved locally)');
-      var svc = { portfolio: 'بورتفوليو / موقع شخصي (500 جنيه)', store: 'متجر إلكتروني (750 جنيه)', system: 'سيستم مخصص (من 5000 جنيه)' }[body.service] || body.service;
+      var svc = { portfolio: 'بورتفوليو / موقع شخصي (500 جنيه)', store: 'متجر إلكتروني (من 750 جنيه)', system: 'سيستم مخصص (من 5000 جنيه)' }[body.service] || body.service;
       var t = 'أهلاً سهلي ويب، عايز عرض سعر.%0a' +
         'الاسم: ' + encodeURIComponent(n.value) + '%0a' +
         'رقمي: ' + encodeURIComponent(ph) + '%0a' +
@@ -145,7 +145,7 @@
     var WA_NUM = '01500522825';
     function autoReply(t) {
       var s = String(t).toLowerCase();
-      if (/سعر|اسعار|أسعار|بكام|كام|تكلف|تكلفة|price|cost/.test(s)) return 'رد تلقائي: الأسعار المعلنة: بورتفوليو 500 جنيه، متجر إلكتروني 750 جنيه، وسيستم مخصص من 5000 جنيه. السعر لا يشمل الدومين. بنأكد باقي التفاصيل معاك هنا أو على واتساب ' + WA_NUM + '.';
+      if (/سعر|اسعار|أسعار|بكام|كام|تكلف|تكلفة|price|cost/.test(s)) return 'رد تلقائي: الأسعار المعلنة: بورتفوليو 500 جنيه، متجر إلكتروني من 750 جنيه، وسيستم مخصص من 5000 جنيه. السعر لا يشمل الدومين. بنأكد باقي التفاصيل معاك هنا أو على واتساب ' + WA_NUM + '.';
       return 'رد تلقائي: وصلتنا رسالتك. هنرد عليك هنا. لو حابب تكلمنا مباشرة، واتساب ' + WA_NUM + '.';
     }
     function bubble(cls, text) { var p = document.createElement('p'); p.className = 'cb ' + cls; p.textContent = text; return p; }
