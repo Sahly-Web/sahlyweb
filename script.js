@@ -118,7 +118,7 @@
         return;
       }
       gc('order_failed', 'Order send failed (saved locally)');
-      var svc = { portfolio: 'بورتفوليو / موقع شخصي (500 جنيه)', store: 'متجر إلكتروني (من 750 جنيه)', system: 'سيستم مخصص (من 5000 جنيه)' }[body.service] || body.service;
+      var svc = { portfolio: 'بورتفوليو / موقع شخصي (500 جنيه)', store: 'متجر إلكتروني (من 750 جنيه)', system: 'سيستم مخصص (من 7000 جنيه)' }[body.service] || body.service;
       var t = 'أهلاً سهلي ويب، عايز عرض سعر.%0a' +
         'الاسم: ' + encodeURIComponent(n.value) + '%0a' +
         'رقمي: ' + encodeURIComponent(ph) + '%0a' +
